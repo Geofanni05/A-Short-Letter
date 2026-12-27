@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satu Hal yang Belum Selesai</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Lora (Serif elegan), Plus Jakarta Sans (Bersih), & JetBrains Mono (Untuk teks tirai) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Lora', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        midnight: {
+                            950: '#0b1426',
+                            900: '#10203a',
+                            800: '#1a3258',
+                        },
+                        ivory: {
+                            50: '#fdfcf9',
+                            100: '#f7f4ed',
+                            200: '#ebe5d8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ============================
+           1. LATAR LANGIT MALAM HIDUP
+           ============================ */
+        body {
+            background: linear-gradient(180deg, #0b1426 0%, #152b4d 45%, #234373 78%, #365d94 100%);
+        }
+
+        /* Awan tipis bergerak pelan */
+        @keyframes drift {
+            0% { transform: translateX(-12%); }
+            50% { transform: translateX(12%); }
+            100% { transform: translateX(-12%); }
+        }
+
+        .cloud-layer {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.22;
+            background: radial-gradient(circle, rgba(219, 234, 254, 0.85) 0%, rgba(147, 197, 253, 0) 72%);
+            animation: drift ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Bintang berkedip */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 0.95; transform: scale(1.25); }
+        }
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+            pointer-events: none;
+            animation: twinkle ease-in-out infinite;
+        }
+
+        /* Bintang jatuh diagonal dari kanan ke kiri melintasi seluruh layar */
+        @keyframes shooting-star {
+            0% {
+                transform: translate(0, 0) rotate(-35deg);
+                opacity: 0;
+            }
+            6% {
+                opacity: 1;
+            }
+            75% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate(-130vw, 85vh) rotate(-35deg);
+                opacity: 0;
+            }
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.4) 30%, rgba(255, 255, 255, 0) 100%);
+            border-radius: 9999px;
+            filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+            opacity: 0;
+            pointer-events: none;
+            animation: shooting-star linear infinite;
+        }
+
+        /* ============================
+           2. TIRAI BIRU PASTEL BERLIPAT
+           ============================ */
+        .curtain-panel {
+            background: repeating-linear-gradient(
+                90deg,
+                #8cb7e8 0px,
+                #a4c8f0 18px,
+                #c2dcfa 36px,
+                #9ac2ee 54px,
+                #7aa8dd 72px
+            );
+            box-shadow: inset 0 0 60px rgba(30, 58, 138, 0.18);
+            transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+            will-change: transform;
+        }
+
+        .curtain-open-left {
+            transform: translateX(-100%);
+        }
+
+        .curtain-open-right {
+            transform: translateX(100%);
+        }
+
+        /* Animasi kedip kursor teks tirai pembuka */
+        @keyframes cursor-blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: cursor-blink 1s infinite;
+        }
+
+        /* ============================
+           3. KARTU SURAT BERLAPIS & SELOTIP
+           ============================ */
+        .paper-card {
+            position: relative;
+            background: #fdfcf9;
+            border: 1px solid #ebe5d8;
+            box-shadow:
+                0 20px 55px -15px rgba(7, 16, 33, 0.55),
+                0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+        }
+
+        .paper-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #f3efe6;
+            border: 1px solid #e4dccb;
+            border-radius: inherit;
+            transform: rotate(-1.1deg) translate(-4px, 4px);
+            z-index: -1;
+            box-shadow: 0 12px 30px -10px rgba(7, 16, 33, 0.3);
+        }
+
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1.5deg);
+            width: 112px;
+            height: 26px;
+            background: rgba(186, 214, 248, 0.72);
+            border-left: 2px dashed rgba(255, 255, 255, 0.65);
+            border-right: 2px dashed rgba(255, 255, 255, 0.65);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+            backdrop-filter: blur(2px);
+            z-index: 20;
+        }
+
+        /* ============================
+           4. BUBBLE WRAP 3D INTERAKTIF
+           ============================ */
+        .bubble-cell {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background:
+                radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.96) 0%, rgba(226, 238, 252, 0.85) 38%, rgba(173, 204, 239, 0.8) 78%, rgba(139, 178, 224, 0.75) 100%);
+            box-shadow:
+                inset -4px -5px 10px rgba(71, 108, 158, 0.25),
+                inset 3px 3px 8px rgba(255, 255, 255, 0.95),
+                0 6px 12px -4px rgba(30, 58, 138, 0.25);
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bubble-cell:hover:not(.popped) {
+            transform: scale(1.06);
+            box-shadow:
+                inset -4px -5px 10px rgba(71, 108, 158, 0.2),
+                inset 3px 3px 8px rgba(255, 255, 255, 1),
+                0 8px 16px -4px rgba(30, 58, 138, 0.3);
+        }
+
+        .bubble-cell:active:not(.popped) {
+            transform: scale(0.92);
+        }
+
+        .bubble-cell.popped {
+            background: radial-gradient(circle at 50% 50%, rgba(203, 213, 225, 0.45) 0%, rgba(226, 232, 240, 0.65) 100%);
+            border: 1px dashed rgba(148, 163, 184, 0.55);
+            box-shadow: inset 2px 3px 6px rgba(100, 116, 139, 0.22);
+            cursor: default;
+            transform: scale(0.94);
+        }
+
+        .bubble-cell.popped::after {
+            content: '';
+            position: absolute;
+            inset: 22%;
+            border-radius: 50%;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            transform: rotate(-18deg) scaleX(0.85);
+        }
+
+        /* Balon pesan saat gelembung pecah */
+        @keyframes pop-toast {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, 6px) scale(0.85);
+            }
+            18% {
+                opacity: 1;
+                transform: translate(-50%, -18px) scale(1.03);
+            }
+            80% {
+                opacity: 1;
+                transform: translate(-50%, -26px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -38px) scale(0.95);
+            }
+        }
+
+        .bubble-toast {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 40;
+            animation: pop-toast 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Transisi lembut antar layar */
+        .fade-transition {
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hidden-state {
+            opacity: 0;
+            transform: translateY(18px);
+            pointer-events: none;
+        }
+
+        .visible-state {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Animasi tombol musik berputar pelan saat aktif */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .music-playing {
+            animation: spin-slow 8s linear infinite;
+        }
+
+        /* Scrollbar halus */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    </style>
+</head>
+<body class="text-slate-100 font-sans min-h-screen relative overflow-x-hidden flex items-center justify-center p-4 sm:p-6 md:p-10">
+
+    <!-- ==========================================
+         ELEMEN AUDIO LATAR
+         ========================================== -->
+    <audio id="bg-music" loop preload="auto"></audio>
+
+    <!-- ==========================================
+         TOMBOL TOGGLE MUSIK MINIMALIS (Pojok Kanan Atas)
+         ========================================== -->
+    <button
+        id="music-toggle-btn"
+        type="button"
+        aria-label="Putar atau matikan musik"
+        title="Wave to Earth - Seasons"
+        class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white flex items-center justify-center shadow-lg transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-300/60"
+    >
+        <!-- Ikon Musik Aktif -->
+        <svg id="music-icon-on" class="w-4 h-4 sm:w-5 sm:h-5 hidden music-playing" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+        </svg>
+        <!-- Ikon Musik Muted / Pause -->
+        <svg id="music-icon-off" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+        </svg>
+    </button>
+
+    <!-- ==========================================
+         TIRAI PEMBUKA (Bisa diklik di mana saja)
+         ========================================== -->
+    <div id="curtain-overlay" role="button" aria-label="Buka tirai" tabindex="0" class="fixed inset-0 z-50 flex cursor-pointer select-none overflow-hidden">
+        <!-- Panel Kiri -->
+        <div id="curtain-left" class="curtain-panel w-1/2 h-full"></div>
+        <!-- Panel Kanan -->
+        <div id="curtain-right" class="curtain-panel w-1/2 h-full"></div>
+        <!-- Teks Tengah -->
+        <div id="curtain-text" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-500">
+            <p class="font-mono text-white text-sm sm:text-base md:text-lg tracking-widest drop-shadow-[0_2px_10px_rgba(15,23,42,0.35)]">
+                click here to open<span class="cursor-blink">_</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TIRAI PENUTUP (TIDAK bisa diklik sembarangan)
+         ========================================== -->
+    <div id="closing-curtain-overlay" aria-hidden="true" class="fixed inset-0 z-50 hidden overflow-hidden cursor-default">
+        <!-- Panel Kiri (mulai di luar layar) -->
+        <div id="closing-curtain-left" class="curtain-panel w-1/2 h-full curtain-open-left"></div>
+        <!-- Panel Kanan (mulai di luar layar) -->
+        <div id="closing-curtain-right" class="curtain-panel w-1/2 h-full curtain-open-right"></div>
+        <!-- Konten Tengah Tirai Penutup -->
+        <div id="closing-curtain-content" class="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-700 pointer-events-none">
+            <div class="max-w-md w-full bg-white/85 backdrop-blur-md border border-white/90 rounded-3xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.28)] px-7 py-9 sm:px-10 sm:py-11 text-slate-800">
+                <span class="inline-block text-[11px] tracking-[0.22em] uppercase text-sky-700/80 font-medium mb-4">Sampai di Sini</span>
+                <h2 id="closing-curtain-title" class="font-serif text-xl sm:text-2xl text-slate-900 font-medium leading-snug mb-3"></h2>
+                <p id="closing-curtain-message" class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-5"></p>
+                <p id="closing-curtain-signature" class="font-serif italic text-base sm:text-lg text-slate-800 mb-7"></p>
+                <button
+                    id="closing-restart-btn"
+                    type="button"
+                    class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 text-sm font-medium shadow-md transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-300"
+                >
+                    <span>Kembali ke awal</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         LATAR LANGIT MALAM HIDUP
+         ========================================== -->
+    <div id="sky-container" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <!-- Awan lembut -->
+        <div class="cloud-layer w-[420px] h-[180px] top-[12%] left-[5%]" style="animation-duration: 28s;"></div>
+        <div class="cloud-layer w-[520px] h-[220px] top-[52%] right-[0%]" style="animation-duration: 36s; animation-delay: -6s;"></div>
+        <div class="cloud-layer w-[380px] h-[160px] bottom-[8%] left-[18%]" style="animation-duration: 32s; animation-delay: -12s;"></div>
+    </div>
+
+    <!-- ==========================================
+         CONTAINER UTAMA
+         ========================================== -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto py-6">
+
+        <!-- 1. HALAMAN AWAL (PERTANYAAN PERSETUJUAN) -->
+        <section id="cover-section" class="visible-state fade-transition w-full">
+            <div class="paper-card rounded-2xl sm:rounded-3xl p-7 sm:p-12 md:p-14 text-slate-800 text-center">
+                <div class="washi-tape"></div>
+
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-sky-800 text-[11px] tracking-[0.2em] uppercase mb-6">
+                    <span>Sebelum Kamu Membaca</span>
+                </div>
+
+                <h1 id="cover-title" class="font-serif text-2xl sm:text-3xl md:text-4xl text-slate-900 font-normal leading-snug mb-5"></h1>
+
+                <p id="cover-subtitle" class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-9 font-normal"></p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
+                    <button
+                        id="cover-decline-btn"
+                        type="button"
+                        class="w-full sm:w-auto px-6 py-3 rounded-full bg-transparent hover:bg-slate-100 border border-slate-300 text-slate-600 hover:text-slate-800 text-sm transition-all duration-300"
+                    >
+                        I'm sorry, I can't read this
+                    </button>
+                    <button
+                        id="cover-accept-btn"
+                        type="button"
+                        class="w-full sm:w-auto group inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 font-medium text-sm shadow-md transition-all duration-300"
+                    >
+                        <span>Yes, It's okay</span>
+                        <svg class="w-4 h-4 text-sky-200 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SURAT PERMINTAAN MAAF (SAY SORRY) -->
+        <section id="letter-section" class="hidden-state fade-transition w-full hidden">
+            <article class="paper-card rounded-2xl sm:rounded-3xl p-7 sm:p-12 md:p-14 text-slate-800">
+                <div class="washi-tape"></div>
+
+                <!-- Header Surat -->
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-7">
+                    <span class="text-xs tracking-[0.2em] uppercase text-slate-400">Sebuah Permintaan Maaf</span>
+                    <span id="letter-date" class="text-xs font-serif italic text-slate-400"></span>
+                </div>
+
+                <!-- Isi Surat -->
+                <div class="space-y-5 text-slate-700 leading-[1.9] text-[15px] sm:text-base">
+                    <h2 id="letter-greeting" class="font-serif text-xl sm:text-2xl text-slate-900 font-medium mb-2"></h2>
+                    <p id="letter-p1"></p>
+                    <p id="letter-p2"></p>
+                    <p id="letter-p3"></p>
+
+                    <div class="pt-4">
+                        <p id="letter-closing" class="text-slate-700 mb-3"></p>
+                        <p id="letter-signature" class="font-serif italic text-lg text-slate-900"></p>
+                    </div>
+                </div>
+
+                <!-- Pertanyaan Persetujuan -->
+                <div class="mt-11 pt-7 border-t border-slate-200/80 flex flex-col items-center text-center space-y-5">
+                    <p id="letter-question" class="font-serif italic text-sm sm:text-base text-slate-600 max-w-md leading-relaxed"></p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
+                        <button
+                            id="stop-here-btn"
+                            type="button"
+                            class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-transparent hover:bg-slate-100 border border-slate-300 text-slate-600 hover:text-slate-800 text-sm transition-all duration-300"
+                        >
+                            Cukup sampai di sini saja
+                        </button>
+                        <button
+                            id="continue-to-hub-btn"
+                            type="button"
+                            class="w-full sm:w-auto group inline-flex items-center justify-center gap-2.5 px-7 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 text-sm transition-all duration-300 shadow-sm"
+                        >
+                            <span>Aku ingin tahu kelanjutannya</span>
+                            <svg class="w-4 h-4 text-sky-200 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <div class="text-center mt-6">
+                <button id="back-to-cover-btn" type="button" class="text-xs text-sky-100/75 hover:text-white transition-colors tracking-wide">
+                    &larr; Kembali ke pertanyaan awal
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. MENU 3 ALUR -->
+        <section id="hub-section" class="hidden-state fade-transition w-full hidden">
+            <article class="paper-card rounded-2xl sm:rounded-3xl p-7 sm:p-12 md:p-14 text-slate-800">
+                <div class="washi-tape"></div>
+
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-7">
+                    <span class="text-xs tracking-[0.2em] uppercase text-slate-400">Tiga Hal yang Ingin Kusampaikan</span>
+                    <span id="read-progress" class="text-xs font-serif italic text-slate-400">0 dari 3 dibaca</span>
+                </div>
+
+                <div class="text-center max-w-lg mx-auto mb-8">
+                    <h2 class="font-serif text-xl sm:text-2xl text-slate-900 font-medium leading-snug mb-2">
+                        Pilih mana yang ingin kamu baca lebih dulu
+                    </h2>
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        Kamu bisa membacanya satu per satu dengan tenang, sesuai ritmemu sendiri.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+                    <button type="button" data-path="reason" class="path-card group text-left p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/80 hover:bg-sky-50/70 hover:border-sky-300/80 transition-all duration-300">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-1.5">
+                                    <span class="text-xs font-medium tracking-wider uppercase text-sky-700/80">01</span>
+                                    <span id="badge-reason" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200/80">Sudah dibaca</span>
+                                </div>
+                                <h3 class="font-serif text-lg text-slate-900 font-medium">Alasan Aku Menghilang</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Kejujuran tentang kenapa aku memilih diam dan menjauh dulu.</p>
+                            </div>
+                            <svg class="w-5 h-5 text-slate-300 group-hover:text-sky-500 shrink-0 mt-1 transition-all duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <button type="button" data-path="birthday" class="path-card group text-left p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/80 hover:bg-sky-50/70 hover:border-sky-300/80 transition-all duration-300">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-1.5">
+                                    <span class="text-xs font-medium tracking-wider uppercase text-sky-700/80">02</span>
+                                    <span id="badge-birthday" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200/80">Sudah dibaca</span>
+                                </div>
+                                <h3 class="font-serif text-lg text-slate-900 font-medium">Tentang Ulang Tahunmu</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Sebuah ucapan lebih awal untuk harimu di bulan Januari nanti.</p>
+                            </div>
+                            <svg class="w-5 h-5 text-slate-300 group-hover:text-sky-500 shrink-0 mt-1 transition-all duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <button type="button" data-path="final" class="path-card group text-left p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/80 hover:bg-sky-50/70 hover:border-sky-300/80 transition-all duration-300">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-1.5">
+                                    <span class="text-xs font-medium tracking-wider uppercase text-sky-700/80">03</span>
+                                    <span id="badge-final" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200/80">Sudah dibaca</span>
+                                </div>
+                                <h3 class="font-serif text-lg text-slate-900 font-medium">Ungkapan Terakhir Dariku</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Beberapa kata penutup dari diriku sendiri untuk kita berdua.</p>
+                            </div>
+                            <svg class="w-5 h-5 text-slate-300 group-hover:text-sky-500 shrink-0 mt-1 transition-all duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Muncul ketika ke-3 alur sudah dibaca -->
+                <div id="all-read-container" class="hidden mt-8 pt-6 border-t border-slate-200/80 text-center">
+                    <p class="text-xs text-slate-500 mb-3">Semua sudah terbaca. Ada satu hal kecil lagi sebelum selesai.</p>
+                    <button
+                        id="to-bubble-btn"
+                        type="button"
+                        class="group inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 text-sm transition-all duration-300 shadow-sm"
+                    >
+                        <span>Lanjut ke halaman terakhir</span>
+                        <svg class="w-4 h-4 text-sky-200 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </article>
+
+            <div class="text-center mt-6">
+                <button id="hub-to-letter-btn" type="button" class="text-xs text-sky-100/75 hover:text-white transition-colors tracking-wide">
+                    &larr; Kembali ke surat sebelumnya
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. DETAIL MASING-MASING ALUR -->
+        <section id="detail-section" class="hidden-state fade-transition w-full hidden">
+            <article class="paper-card rounded-2xl sm:rounded-3xl p-7 sm:p-12 md:p-14 text-slate-800">
+                <div class="washi-tape"></div>
+
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-7">
+                    <span id="detail-label" class="text-xs tracking-[0.2em] uppercase text-slate-400"></span>
+                    <span class="text-xs font-serif italic text-slate-400">Dari hati ke hati</span>
+                </div>
+
+                <div class="space-y-5 text-slate-700 leading-[1.9] text-[15px] sm:text-base">
+                    <h2 id="detail-title" class="font-serif text-xl sm:text-2xl md:text-3xl text-slate-900 font-medium leading-snug mb-3"></h2>
+                    <div id="detail-body" class="space-y-4 whitespace-pre-line"></div>
+                </div>
+
+                <div class="mt-11 pt-7 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <button
+                        id="back-to-hub-btn"
+                        type="button"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-transparent hover:bg-slate-100 border border-slate-300 text-slate-600 hover:text-slate-900 text-sm transition-colors"
+                    >
+                        <span>&larr; Kembali ke pilihan</span>
+                    </button>
+
+                    <button
+                        id="detail-to-bubble-btn"
+                        type="button"
+                        class="hidden w-full sm:w-auto px-6 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 text-sm transition-colors shadow-sm"
+                    >
+                        Lanjut ke halaman terakhir
+                    </button>
+                </div>
+            </article>
+        </section>
+
+        <!-- 5. HALAMAN BUBBLE WRAP INTERAKTIF -->
+        <section id="bubble-section" class="hidden-state fade-transition w-full hidden">
+            <article class="paper-card rounded-2xl sm:rounded-3xl p-7 sm:p-10 md:p-12 text-slate-800">
+                <div class="washi-tape"></div>
+
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-6">
+                    <span class="text-xs tracking-[0.2em] uppercase text-slate-400">Bubble Wrap Kecil Untukmu</span>
+                    <span id="bubble-counter" class="text-xs font-mono text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200/70">0 / 20</span>
+                </div>
+
+                <div class="text-center max-w-md mx-auto mb-7">
+                    <h2 id="bubble-title" class="font-serif text-xl sm:text-2xl text-slate-900 font-medium leading-snug mb-2"></h2>
+                    <p id="bubble-subtitle" class="text-xs sm:text-sm text-slate-500 leading-relaxed"></p>
+                </div>
+
+                <!-- Grid 20 Gelembung 3D -->
+                <div class="bg-slate-100/80 border border-slate-200/90 rounded-2xl p-4 sm:p-6 shadow-inner">
+                    <div id="bubble-grid" class="grid grid-cols-5 gap-3 sm:gap-4 max-w-sm mx-auto"></div>
+                </div>
+
+                <!-- Tombol Selesai menuju Tirai Penutup -->
+                <div class="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <button
+                        id="bubble-back-btn"
+                        type="button"
+                        class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-transparent hover:bg-slate-100 border border-slate-300 text-slate-600 hover:text-slate-800 text-sm transition-colors"
+                    >
+                        &larr; Kembali
+                    </button>
+                    <button
+                        id="bubble-finish-btn"
+                        type="button"
+                        class="w-full sm:w-auto px-7 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 text-sm font-medium shadow-sm transition-colors"
+                    >
+                        Selesai
+                    </button>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <script>
+        /* ==============================================================
+           KONFIGURASI TEKS UTAMA (Ubah semua isi surat di sini dengan mudah)
+           ============================================================== */
+        const CONFIG = {
+            recipient: "Kinayy",
+            sender: "Gyu",
+            dateLabel: "Desember 2026",
+
+            // Konfigurasi Musik Latar
+            music: {
+                src: 'seasons.mp3',
+                title: 'Wave to Earth - Seasons',
+                volume: 0.3
+            },
+
+            // Halaman Awal (Pertanyaan Persetujuan)
+            coverTitle: "Are you sure you really want to read this?",
+            coverSubtitle: "This might take a long time, so if you’d rather not read it, that’s totally fine. I just wanted to say sorry and I hope you're always happy",
+
+            // Surat Permintaan Maaf
+            letterP1: "Aku tahu mungkin pesan ini agak tiba-tiba dan kamu pasti ngerasa aneh. Aku cuma ingin jujur sama kamu tentang sikapku yang tiba-tiba ngilang waktu itu, tanpa ada maksud untuk menyalahkan atau menuntut balasan, ini pure permintaan maaf dari aku.",
+            letterP2: "Aku tau harusnya aku langsung bilang aja ke kamu tanpa harus repot-repot buat kaya gini di sela-sela perkuliahanku kemarin. awalnya aku memang ada niatan buat ngajak kamu ke suatu tempat buat nyelesain semua karna aku bener-bener ngerasa bersalah banget. tapi setelah pertemuan kita kemaren waktu reuni itu bener-bener kerasa canggung dan aku jadi ga enak buat ngomong langsung ke kamu",
+            letterP3: "Iya emang ini aneh dan mungkin ga masuk akal karna tiba-tiba banget aku muncul dan bikin surat ini. tapi disini aku cuma pingin minta maaf aja tanpa ada maksud atau niatan lain. aku yakin kalo kita ketemu dan ngobrolin hal ini secara langsung malah bakalan ngerasa awkward dan canggung.",
+            letterClosing: "Sekali lagi, aku minta maaf yang sebesar-besarnya buat semua yang udah pernah aku lakuin.",
+            letterQuestion: "Kalau kamu siap baca alasannya, ada sedikit lanjutan setelah page ini. Tapi kalau nggak, sampai di sini juga nggak apa-apa banget.",
+
+            // Menu 3 Alur
+            reasonTitle: "Kenapa waktu itu aku memilih menghilang",
+            reasonBody: "Sebenarnya, waktu itu aku sedang kewalahan dengan pikiranku sendiri dan bingung harus bersikap bagaimana. Aku takut kalau aku tetap bicara dalam keadaan kacau, aku justru akan menyakitimu lebih jauh.\n\nTapi aku sadar sekarang, diam tanpa penjelasan bukanlah cara yang dewasa. Aku tidak bermaksud membenarkan tindakanku, hanya ingin kamu tahu alasan jujur di baliknya.",
+
+            birthdayTitle: "Selamat ulang tahun lebih awal untuk bulan Januari nanti",
+            birthdayBody: "Aku ingat ulang tahunmu sebentar lagi—di sekitar tanggal 22 Januari. Sebelum harimu tiba, aku ingin mengucapkan selamat ulang tahun lebih awal.\n\nSemoga di usia yang baru nanti kamu selalu dikelilingi hal-hal baik, kesehatan yang terjaga, langkah yang ringan, dan ketenangan dalam setiap keputusan yang kamu ambil.",
+
+            finalTitle: "Beberapa kata terakhir dari diriku",
+            finalBody: "Menulis semua ini membuatku merasa jauh lebih jujur pada diriku sendiri. Apa pun perasaanmu setelah membaca ini, aku sepenuhnya menerimanya.\n\nTerima kasih pernah menjadi bagian dari ceritaku, dan semoga kamu selalu bahagia di mana pun langkahmu berada.",
+
+            // Halaman Bubble Wrap
+            bubbleTitle: "Pecahkan gelembungnya pelan-pelan",
+            bubbleSubtitle: "Setiap gelembung punya satu pesan singkat buatmu. Anggap saja pelepas lelah sebelum kamu menutup halaman ini.",
+            bubbleMessages: [
+                "Aku benar-benar minta maaf",
+                "Kamu berharga",
+                "Jangan lupa istirahat",
+                "Jaga kesehatan ya",
+                "Semoga harimu ringan",
+                "Maaf dulu sempat menghilang",
+                "Terima kasih sudah membaca",
+                "Kamu pantas bahagia",
+                "Selamat ulang tahun lebih awal",
+                "Sehat selalu di Januari nanti",
+                "Semoga banyak kabar baik",
+                "Jangan begadang terus",
+                "Makan yang teratur",
+                "Tetap jadi dirimu sendiri",
+                "Maaf kalau sempat mengecewakan",
+                "Semoga langkahmu dimudahkan",
+                "Banyak hal baik menunggumu",
+                "Kamu kuat",
+                "Terima kasih untuk waktumu",
+                "Sampai jumpa di waktu yang baik"
+            ],
+
+            // Tirai Penutup (Closing Curtain)
+            closingTitle: "Terima kasih sudah meluangkan waktumu.",
+            closingMessage: "Aku benar-benar menghargai ruang dan keputusanmu. Tidak ada paksaan untuk membalas apa pun. Semoga hari-harimu selalu dipenuhi ketenangan dan kebahagiaan.",
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ============================
+               1. ISI KONTEN DARI CONFIG
+               ============================ */
+            document.getElementById('cover-title').textContent = CONFIG.coverTitle;
+            document.getElementById('cover-subtitle').textContent = CONFIG.coverSubtitle;
+
+            document.getElementById('letter-date').textContent = CONFIG.dateLabel;
+            document.getElementById('letter-greeting').textContent = `Hai ${CONFIG.recipient},`;
+            document.getElementById('letter-p1').textContent = CONFIG.letterP1;
+            document.getElementById('letter-p2').textContent = CONFIG.letterP2;
+            document.getElementById('letter-p3').textContent = CONFIG.letterP3;
+            document.getElementById('letter-closing').textContent = CONFIG.letterClosing;
+            document.getElementById('letter-signature').innerHTML = `&mdash; ${CONFIG.sender}`;
+            document.getElementById('letter-question').textContent = CONFIG.letterQuestion;
+
+            document.getElementById('bubble-title').textContent = CONFIG.bubbleTitle;
+            document.getElementById('bubble-subtitle').textContent = CONFIG.bubbleSubtitle;
+
+            document.getElementById('closing-curtain-title').textContent = CONFIG.closingTitle;
+            document.getElementById('closing-curtain-message').textContent = CONFIG.closingMessage;
+            document.getElementById('closing-curtain-signature').innerHTML = `&mdash; ${CONFIG.sender}`;
+
+            /* ============================
+               2. LATAR LANGIT (BINTANG & BINTANG JATUH)
+               ============================ */
+            const skyContainer = document.getElementById('sky-container');
+
+            // Bintang berkedip
+            for (let i = 0; i < 65; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 2.5 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 90}%`;
+                star.style.animationDuration = `${Math.random() * 3.5 + 2.2}s`;
+                star.style.animationDelay = `${Math.random() * 4}s`;
+                skyContainer.appendChild(star);
+            }
+
+            // Bintang jatuh diagonal dari kanan ke kiri melintasi seluruh layar
+            for (let i = 0; i < 5; i++) {
+                const meteor = document.createElement('div');
+                meteor.classList.add('shooting-star');
+                meteor.style.left = `${75 + Math.random() * 45}%`;
+                meteor.style.top = `${Math.random() * 45}%`;
+                meteor.style.animationDuration = `${Math.random() * 2.5 + 3.2}s`;
+                meteor.style.animationDelay = `${i * 2.4 + Math.random() * 1.5}s`;
+                skyContainer.appendChild(meteor);
+            }
+
+            /* ============================
+               3. TIRAI PEMBUKA (Klik di mana saja)
+               ============================ */
+            const curtainOverlay = document.getElementById('curtain-overlay');
+            const curtainLeft = document.getElementById('curtain-left');
+            const curtainRight = document.getElementById('curtain-right');
+            const curtainText = document.getElementById('curtain-text');
+            let isCurtainOpened = false;
+
+            /* ============================
+               3B. PEMUTAR MUSIK LATAR (Fade-in & Toggle)
+               ============================ */
+            const bgMusic = document.getElementById('bg-music');
+            const musicToggleBtn = document.getElementById('music-toggle-btn');
+            const musicIconOn = document.getElementById('music-icon-on');
+            const musicIconOff = document.getElementById('music-icon-off');
+
+            bgMusic.src = CONFIG.music.src;
+            bgMusic.volume = 0;
+            musicToggleBtn.title = CONFIG.music.title;
+
+            let isMusicPlaying = false;
+            let userMutedMusic = false;
+            let fadeInterval = null;
+
+            function updateMusicUI() {
+                if (isMusicPlaying && !bgMusic.paused) {
+                    musicIconOn.classList.remove('hidden');
+                    musicIconOff.classList.add('hidden');
+                    musicToggleBtn.classList.add('bg-white/25', 'border-white/40');
+                    musicToggleBtn.classList.remove('bg-white/15', 'border-white/25');
+                } else {
+                    musicIconOn.classList.add('hidden');
+                    musicIconOff.classList.remove('hidden');
+                    musicToggleBtn.classList.remove('bg-white/25', 'border-white/40');
+                    musicToggleBtn.classList.add('bg-white/15', 'border-white/25');
+                }
+            }
+
+            async function playMusicWithFadeIn() {
+                if (userMutedMusic) return;
+                if (fadeInterval) clearInterval(fadeInterval);
+
+                try {
+                    const targetVolume = Math.min(Math.max(CONFIG.music.volume || 0.3, 0), 1);
+                    if (bgMusic.paused) {
+                        bgMusic.volume = 0;
+                        await bgMusic.play();
+                    }
+                    isMusicPlaying = true;
+                    updateMusicUI();
+
+                    const step = targetVolume / 20;
+                    fadeInterval = setInterval(() => {
+                        if (bgMusic.volume + step < targetVolume) {
+                            bgMusic.volume = Math.min(bgMusic.volume + step, targetVolume);
+                        } else {
+                            bgMusic.volume = targetVolume;
+                            clearInterval(fadeInterval);
+                            fadeInterval = null;
+                        }
+                    }, 80);
+                } catch (err) {
+                    // Tangani error autoplay atau jika file MP3 belum ditaruh di folder
+                    isMusicPlaying = false;
+                    updateMusicUI();
+                }
+            }
+
+            musicToggleBtn.addEventListener('click', async () => {
+                if (bgMusic.paused) {
+                    userMutedMusic = false;
+                    await playMusicWithFadeIn();
+                } else {
+                    userMutedMusic = true;
+                    if (fadeInterval) {
+                        clearInterval(fadeInterval);
+                        fadeInterval = null;
+                    }
+                    bgMusic.pause();
+                    isMusicPlaying = false;
+                    updateMusicUI();
+                }
+            });
+
+            function openOpeningCurtain() {
+                if (isCurtainOpened) return;
+                isCurtainOpened = true;
+                curtainText.style.opacity = '0';
+                curtainLeft.classList.add('curtain-open-left');
+                curtainRight.classList.add('curtain-open-right');
+
+                // Putar musik dengan efek fade-in halus saat tirai dibuka
+                if (!userMutedMusic && bgMusic.paused) {
+                    playMusicWithFadeIn();
+                }
+
+                setTimeout(() => {
+                    curtainOverlay.classList.add('pointer-events-none', 'hidden');
+                }, 1250);
+            }
+
+            function resetOpeningCurtain() {
+                isCurtainOpened = false;
+                curtainOverlay.classList.remove('pointer-events-none', 'hidden');
+                void curtainOverlay.offsetWidth;
+                curtainLeft.classList.remove('curtain-open-left');
+                curtainRight.classList.remove('curtain-open-right');
+                curtainText.style.opacity = '1';
+            }
+
+            curtainOverlay.addEventListener('click', openOpeningCurtain);
+            curtainOverlay.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openOpeningCurtain();
+                }
+            });
+
+            /* ============================
+               4. TIRAI PENUTUP (Hanya tombol kembali ke awal)
+               ============================ */
+            const closingOverlay = document.getElementById('closing-curtain-overlay');
+            const closingLeft = document.getElementById('closing-curtain-left');
+            const closingRight = document.getElementById('closing-curtain-right');
+            const closingContent = document.getElementById('closing-curtain-content');
+            const closingRestartBtn = document.getElementById('closing-restart-btn');
+
+            function showClosingCurtain() {
+                closingOverlay.classList.remove('hidden');
+                closingOverlay.setAttribute('aria-hidden', 'false');
+                closingOverlay.classList.add('flex');
+
+                // Pastikan mulai dari posisi terbuka sebelum animasi menutup
+                void closingOverlay.offsetWidth;
+
+                closingLeft.classList.remove('curtain-open-left');
+                closingRight.classList.remove('curtain-open-right');
+
+                setTimeout(() => {
+                    closingContent.classList.remove('opacity-0', 'pointer-events-none');
+                    closingContent.classList.add('opacity-100', 'pointer-events-auto');
+                }, 900);
+            }
+
+            function restartAll() {
+                // Reset state progres baca
+                readPaths.clear();
+                updateReadUI();
+
+                // Reset bubble wrap
+                buildBubbleGrid();
+
+                // Kembalikan section ke halaman awal (di balik tirai)
+                [letterSection, hubSection, detailSection, bubbleSection].forEach((sec) => {
+                    sec.classList.remove('visible-state');
+                    sec.classList.add('hidden-state', 'hidden');
+                });
+                coverSection.classList.remove('hidden', 'hidden-state');
+                coverSection.classList.add('visible-state');
+                currentSection = coverSection;
+                window.scrollTo({ top: 0, behavior: 'auto' });
+
+                // Tampilkan kembali tirai pembuka dalam posisi tertutup di belakang tirai penutup
+                resetOpeningCurtain();
+
+                // Sembunyikan konten & buka tirai penutup
+                closingContent.classList.remove('opacity-100', 'pointer-events-auto');
+                closingContent.classList.add('opacity-0', 'pointer-events-none');
+                closingLeft.classList.add('curtain-open-left');
+                closingRight.classList.add('curtain-open-right');
+
+                setTimeout(() => {
+                    closingOverlay.classList.add('hidden');
+                    closingOverlay.classList.remove('flex');
+                    closingOverlay.setAttribute('aria-hidden', 'true');
+                }, 1250);
+            }
+
+            closingRestartBtn.addEventListener('click', restartAll);
+
+            /* ============================
+               5. NAVIGASI ANTAR LAYAR
+               ============================ */
+            const coverSection = document.getElementById('cover-section');
+            const letterSection = document.getElementById('letter-section');
+            const hubSection = document.getElementById('hub-section');
+            const detailSection = document.getElementById('detail-section');
+            const bubbleSection = document.getElementById('bubble-section');
+
+            let currentSection = coverSection;
+
+            function switchSection(toEl) {
+                if (currentSection === toEl) return;
+                const fromEl = currentSection;
+                currentSection = toEl;
+
+                fromEl.classList.remove('visible-state');
+                fromEl.classList.add('hidden-state');
+
+                setTimeout(() => {
+                    fromEl.classList.add('hidden');
+                    toEl.classList.remove('hidden');
+                    void toEl.offsetWidth;
+                    toEl.classList.remove('hidden-state');
+                    toEl.classList.add('visible-state');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 420);
+            }
+
+            document.getElementById('cover-accept-btn').addEventListener('click', () => switchSection(letterSection));
+            document.getElementById('cover-decline-btn').addEventListener('click', showClosingCurtain);
+
+            document.getElementById('back-to-cover-btn').addEventListener('click', () => switchSection(coverSection));
+            document.getElementById('stop-here-btn').addEventListener('click', showClosingCurtain);
+            document.getElementById('continue-to-hub-btn').addEventListener('click', () => switchSection(hubSection));
+
+            document.getElementById('hub-to-letter-btn').addEventListener('click', () => switchSection(letterSection));
+            document.getElementById('back-to-hub-btn').addEventListener('click', () => switchSection(hubSection));
+
+            document.getElementById('to-bubble-btn').addEventListener('click', () => switchSection(bubbleSection));
+            document.getElementById('detail-to-bubble-btn').addEventListener('click', () => switchSection(bubbleSection));
+
+            document.getElementById('bubble-back-btn').addEventListener('click', () => switchSection(hubSection));
+            document.getElementById('bubble-finish-btn').addEventListener('click', showClosingCurtain);
+
+            /* ============================
+               6. MENU 3 ALUR & PROGRESS
+               ============================ */
+            const readPaths = new Set();
+            const elReadProgress = document.getElementById('read-progress');
+            const allReadContainer = document.getElementById('all-read-container');
+            const detailToBubbleBtn = document.getElementById('detail-to-bubble-btn');
+            const elDetailLabel = document.getElementById('detail-label');
+            const elDetailTitle = document.getElementById('detail-title');
+            const elDetailBody = document.getElementById('detail-body');
+
+            function updateReadUI() {
+                const count = readPaths.size;
+                elReadProgress.textContent = `${count} dari 3 dibaca`;
+
+                ['reason', 'birthday', 'final'].forEach((key) => {
+                    const badge = document.getElementById(`badge-${key}`);
+                    if (badge) {
+                        if (readPaths.has(key)) badge.classList.remove('hidden');
+                        else badge.classList.add('hidden');
+                    }
+                });
+
+                if (count === 3) {
+                    allReadContainer.classList.remove('hidden');
+                    detailToBubbleBtn.classList.remove('hidden');
+                } else {
+                    allReadContainer.classList.add('hidden');
+                    detailToBubbleBtn.classList.add('hidden');
+                }
+            }
+
+            document.querySelectorAll('.path-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    const key = card.dataset.path;
+                    readPaths.add(key);
+                    updateReadUI();
+
+                    if (key === 'reason') {
+                        elDetailLabel.innerHTML = '01 &mdash; Alasan Aku Menghilang';
+                        elDetailTitle.textContent = CONFIG.reasonTitle;
+                        elDetailBody.textContent = CONFIG.reasonBody;
+                    } else if (key === 'birthday') {
+                        elDetailLabel.innerHTML = '02 &mdash; Tentang Ulang Tahunmu';
+                        elDetailTitle.textContent = CONFIG.birthdayTitle;
+                        elDetailBody.textContent = CONFIG.birthdayBody;
+                    } else if (key === 'final') {
+                        elDetailLabel.innerHTML = '03 &mdash; Ungkapan Terakhir Dariku';
+                        elDetailTitle.textContent = CONFIG.finalTitle;
+                        elDetailBody.textContent = CONFIG.finalBody;
+                    }
+
+                    switchSection(detailSection);
+                });
+            });
+
+            /* ============================
+               7. BUBBLE WRAP + SUARA "POP"
+               ============================ */
+            const bubbleGrid = document.getElementById('bubble-grid');
+            const bubbleCounter = document.getElementById('bubble-counter');
+            let audioCtx = null;
+            let poppedCount = 0;
+
+            function playPopSound() {
+                try {
+                    if (!audioCtx) {
+                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520 + Math.random() * 140, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.075);
+
+                    gain.gain.setValueAtTime(0.28, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 0.085);
+                } catch (e) {
+                    // Abaikan jika browser memblokir Web Audio API
+                }
+            }
+
+            function buildBubbleGrid() {
+                bubbleGrid.innerHTML = '';
+                poppedCount = 0;
+                bubbleCounter.textContent = `0 / 20`;
+
+                for (let i = 0; i < 20; i++) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'relative flex items-center justify-center';
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'bubble-cell w-full';
+                    btn.setAttribute('aria-label', `Gelembung ${i + 1}`);
+
+                    btn.addEventListener('click', () => {
+                        if (btn.classList.contains('popped')) return;
+                        btn.classList.add('popped');
+                        playPopSound();
+
+                        poppedCount++;
+                        bubbleCounter.textContent = `${poppedCount} / 20`;
+
+                        const msg = CONFIG.bubbleMessages[i] || "Terima kasih sudah membaca";
+                        const toast = document.createElement('div');
+                        toast.className = 'bubble-toast px-3 py-1 rounded-full bg-slate-900/90 text-white text-[11px] sm:text-xs shadow-lg';
+                        toast.textContent = msg;
+                        wrapper.appendChild(toast);
+
+                        setTimeout(() => {
+                            toast.remove();
+                        }, 1600);
+                    });
+
+                    wrapper.appendChild(btn);
+                    bubbleGrid.appendChild(wrapper);
+                }
+            }
+
+            buildBubbleGrid();
+        });
+    </script>
+</body>
+</html>
