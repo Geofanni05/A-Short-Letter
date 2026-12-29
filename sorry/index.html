@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satu Hal yang Belum Selesai</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        mono: ['"Courier Prime"', 'monospace'],
+                        hand: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        midnight: { 950: '#0b1426', 900: '#10203a', 800: '#1a3258' },
+                        ivory: { 50: '#fdfcf9', 100: '#f7f4ed', 200: '#ebe5d8' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 1. LATAR LANGIT MALAM */
+        body {
+            background: linear-gradient(180deg, #0b1426 0%, #152b4d 45%, #234373 78%, #365d94 100%);
+        }
+        @keyframes drift {
+            0% { transform: translateX(-12%); }
+            50% { transform: translateX(12%); }
+            100% { transform: translateX(-12%); }
+        }
+        .cloud-layer {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.22;
+            background: radial-gradient(circle, rgba(219, 234, 254, 0.85) 0%, rgba(147, 197, 253, 0) 72%);
+            animation: drift ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 0.95; transform: scale(1.25); }
+        }
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+            pointer-events: none;
+            animation: twinkle ease-in-out infinite;
+        }
+        @keyframes shooting-star {
+            0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
+            6% { opacity: 1; }
+            75% { opacity: 0.9; }
+            100% { transform: translate(-130vw, 85vh) rotate(-35deg); opacity: 0; }
+        }
+        .shooting-star {
+            position: absolute;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.4) 30%, rgba(255,255,255,0) 100%);
+            border-radius: 9999px;
+            filter: drop-shadow(0 0 4px rgba(255,255,255,0.9));
+            opacity: 0;
+            pointer-events: none;
+            animation: shooting-star linear infinite;
+        }
+
+        /* 2. TIRAI */
+        .curtain-panel {
+            background: repeating-linear-gradient(90deg, #8cb7e8 0px, #a4c8f0 18px, #c2dcfa 36px, #9ac2ee 54px, #7aa8dd 72px);
+            box-shadow: inset 0 0 60px rgba(30, 58, 138, 0.18);
+            transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+            will-change: transform;
+        }
+        .curtain-open-left { transform: translateX(-100%); }
+        .curtain-open-right { transform: translateX(100%); }
+        @keyframes cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+        .cursor-blink { animation: cursor-blink 1s infinite; }
+
+        /* 3. KARTU SURAT */
+        .paper-card {
+            position: relative;
+            background: #fdfcf9;
+            border: 1px solid #ebe5d8;
+            box-shadow: 0 20px 55px -15px rgba(7, 16, 33, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+        }
+        .paper-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #f3efe6;
+            border: 1px solid #e4dccb;
+            border-radius: inherit;
+            transform: rotate(-1.1deg) translate(-4px, 4px);
+            z-index: -1;
+            box-shadow: 0 12px 30px -10px rgba(7, 16, 33, 0.3);
+        }
+        .paper-card.birthday-grand {
+            background:
+                radial-gradient(circle at top right, rgba(253, 224, 71, 0.18), transparent 42%),
+                radial-gradient(circle at bottom left, rgba(186, 230, 253, 0.22), transparent 46%),
+                linear-gradient(180deg, #fffdf7 0%, #fdfaf0 100%);
+            border-color: #ead9a6;
+            box-shadow:
+                0 24px 65px -15px rgba(7, 16, 33, 0.6),
+                0 0 0 1px rgba(250, 204, 21, 0.35) inset;
+        }
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1.5deg);
+            width: 112px;
+            height: 26px;
+            background: rgba(186, 214, 248, 0.72);
+            border-left: 2px dashed rgba(255, 255, 255, 0.65);
+            border-right: 2px dashed rgba(255, 255, 255, 0.65);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+            backdrop-filter: blur(2px);
+            z-index: 20;
+        }
+
+        /* DEKOR ULANG TAHUN MEGAH */
+        @keyframes bunting-sway {
+            0%, 100% { transform: rotate(-1.4deg); }
+            50% { transform: rotate(1.4deg); }
+        }
+        @keyframes sparkle-pulse {
+            0%, 100% { opacity: 0.45; transform: scale(0.85) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.15) rotate(12deg); }
+        }
+        .bunting-group { transform-box: fill-box; transform-origin: top center; animation: bunting-sway 3.6s ease-in-out infinite; }
+        .bday-sparkle { animation: sparkle-pulse 2.4s ease-in-out infinite; }
+
+        /* 4. BUBBLE WRAP */
+        .bubble-cell {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.96) 0%, rgba(226,238,252,0.85) 38%, rgba(173,204,239,0.8) 78%, rgba(139,178,224,0.75) 100%);
+            box-shadow: inset -4px -5px 10px rgba(71,108,158,0.25), inset 3px 3px 8px rgba(255,255,255,0.95), 0 6px 12px -4px rgba(30,58,138,0.25);
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bubble-cell:hover:not(.popped) { transform: scale(1.06); }
+        .bubble-cell:active:not(.popped) { transform: scale(0.92); }
+        .bubble-cell.popped {
+            background: radial-gradient(circle at 50% 50%, rgba(203,213,225,0.45) 0%, rgba(226,232,240,0.65) 100%);
+            border: 1px dashed rgba(148,163,184,0.55);
+            box-shadow: inset 2px 3px 6px rgba(100,116,139,0.22);
+            cursor: default;
+            transform: scale(0.94);
+        }
+        @keyframes pop-toast {
+            0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+            18% { opacity: 1; transform: translate(-50%, -18px) scale(1.03); }
+            80% { opacity: 1; transform: translate(-50%, -26px) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -38px) scale(0.95); }
+        }
+        .bubble-toast {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 40;
+            animation: pop-toast 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .fade-transition { transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+        .hidden-state { opacity: 0; transform: translateY(18px); pointer-events: none; }
+        .visible-state { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .music-playing { animation: spin-slow 8s linear infinite; }
+
+        /* 5. ALUR 1: KABUT PROGRESIF */
+        .fog-paragraph {
+            position: relative;
+            cursor: pointer;
+            transition: filter 0.45s ease, opacity 0.45s ease;
+            border-radius: 10px;
+            will-change: filter, opacity;
+        }
+
+        /* 6. ALUR 2: KUE KUNING & BALON */
+        @keyframes flame-flicker {
+            0%, 100% { transform: scaleY(1) scaleX(1) rotate(-2deg); opacity: 0.95; }
+            50% { transform: scaleY(1.14) scaleX(0.94) rotate(2deg); opacity: 1; }
+        }
+        .candle-flame { transform-box: fill-box; transform-origin: center bottom; animation: flame-flicker 0.6s ease-in-out infinite; }
+        .candle-flame.out { opacity: 0 !important; animation: none; transform: scaleY(0); transition: opacity 0.25s ease, transform 0.25s ease; }
+        @keyframes smoke-rise { 0% { opacity: 0.65; transform: translateY(0) scale(0.7); } 100% { opacity: 0; transform: translateY(-28px) scale(1.6); } }
+        .smoke-puff { transform-box: fill-box; transform-origin: center center; animation: smoke-rise 1.2s ease-out forwards; }
+        @keyframes confetti-fall { 0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.5); } }
+        .confetti-piece { position: absolute; width: 8px; height: 12px; border-radius: 3px; pointer-events: none; animation: confetti-fall 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes balloon-rise-fullscreen {
+            0% { opacity: 0; transform: translateY(0) translateX(0) scale(0.92); }
+            10% { opacity: 0.95; }
+            50% { transform: translateY(-60vh) translateX(var(--sway)) scale(1); }
+            90% { opacity: 0.9; }
+            100% { opacity: 0; transform: translateY(-125vh) translateX(calc(var(--sway) * -0.8)) scale(0.96); }
+        }
+        .party-balloon { position: absolute; bottom: -90px; pointer-events: none; z-index: 1; animation: balloon-rise-fullscreen 3.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+
+        /* 7. TEMAN PELIHARAAN GLOBAL & INTERAKSI SURAT ULANG TAHUN */
+        @keyframes pet-bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .pet-walking .pet-svg-wrap { animation: pet-bob 0.42s ease-in-out infinite; }
+        @keyframes pet-happy-bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-7px) scale(1.06); }
+        }
+        .pet-happy .pet-svg-wrap { animation: pet-happy-bounce 0.45s ease-in-out 2; }
+        @keyframes cat-tail-wag { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(10deg); } }
+        .cat-tail { transform-box: fill-box; transform-origin: right bottom; animation: cat-tail-wag 1.9s ease-in-out infinite; }
+        @keyframes heart-float {
+            0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+            25% { opacity: 1; transform: translate(-50%, -14px) scale(1.05); }
+            100% { opacity: 0; transform: translate(-50%, -42px) scale(0.9); }
+        }
+        .pet-heart { position: absolute; top: -8px; left: 50%; pointer-events: none; animation: heart-float 1.2s ease-out forwards; }
+
+        /* Animasi tersebar di surat Alur 2 + reaksi klik */
+        @keyframes letter-capy-nod {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(-2deg); }
+        }
+        @keyframes letter-cat-hop {
+            0%, 100% { transform: translateY(0) scale(1); }
+            45% { transform: translateY(-7px) scale(1.04); }
+        }
+        @keyframes letter-duck-waddle {
+            0%, 100% { transform: translateX(0) rotate(-3deg); }
+            50% { transform: translateX(4px) rotate(3deg); }
+        }
+        @keyframes letter-pet-react {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            30% { transform: translateY(-14px) scale(1.13) rotate(-6deg); }
+            60% { transform: translateY(-4px) scale(1.06) rotate(6deg); }
+            100% { transform: translateY(0) scale(1) rotate(0deg); }
+        }
+        .letter-pet-capy { animation: letter-capy-nod 2.8s ease-in-out infinite; }
+        .letter-pet-cat { animation: letter-cat-hop 1.4s ease-in-out infinite; }
+        .letter-pet-duck { animation: letter-duck-waddle 1.1s ease-in-out infinite; }
+        .letter-pet-reacted { animation: letter-pet-react 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+
+        /* Anak ayam lucu tambahan mengelilingi tulisan di surat ulang tahun */
+        @keyframes chick-hop {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            40% { transform: translateY(-10px) scaleY(1.08); }
+            70% { transform: translateY(0) scaleY(0.92); }
+        }
+        @keyframes chick-tumble {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-6px) rotate(-22deg); }
+            55% { transform: translateY(4px) rotate(88deg); }
+            80% { transform: translateY(4px) rotate(82deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        @keyframes chick-nap {
+            0%, 100% { transform: translateY(0) scaleY(0.95); }
+            50% { transform: translateY(2px) scaleY(0.9); }
+        }
+        .chick-hopping .chick-svg-wrap { animation: chick-hop 0.55s ease-in-out infinite; }
+        .chick-tumbled .chick-svg-wrap { animation: chick-tumble 1.25s ease-in-out forwards; }
+        .chick-resting .chick-svg-wrap { animation: chick-nap 2.2s ease-in-out infinite; }
+
+        /* 8. ALUR 3: TAMAN BUNGA & KUPU-KUPU */
+        @keyframes flower-sway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+        .flower-stem { transform-box: fill-box; transform-origin: center bottom; animation: flower-sway 4.4s ease-in-out infinite; }
+        @keyframes wing-flap { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.3); } }
+        .butterfly-wings { transform-box: fill-box; transform-origin: center center; animation: wing-flap 0.24s ease-in-out infinite; }
+        .butterfly-resting .butterfly-wings { animation-duration: 1.4s; }
+        .butterfly-excited .butterfly-wings { animation-duration: 0.12s; }
+        @keyframes sparkle-pop { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); } 100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.1); } }
+        .butterfly-sparkle { position: absolute; pointer-events: none; animation: sparkle-pop 0.85s ease-out forwards; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    </style>
+</head>
+<body class="text-slate-100 font-sans min-h-screen relative overflow-x-hidden flex items-center justify-center p-4 sm:p-6 md:p-10 pb-24">
+
+    <!-- AUDIO LATAR -->
+    <audio id="bg-music" loop preload="auto"></audio>
+
+    <!-- TOMBOL TOGGLE MUSIK -->
+    <button id="music-toggle-btn" type="button" aria-label="Putar atau matikan musik" title="Wave to Earth - Seasons"
+        class="fixed top-4 right-4 sm:top-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white flex items-center justify-center shadow-lg transition-all duration-300 cursor-pointer">
+        <svg id="music-icon-on" class="w-4 h-4 sm:w-5 sm:h-5 hidden music-playing" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+        </svg>
+        <svg id="music-icon-off" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+        </svg>
+    </button>
+
+    <!-- TOMBOL KECIL GANTI TEMAN -->
+    <button id="change-pet-btn" type="button" title="Ganti teman"
+        class="hidden fixed top-4 left-4 sm:top-6 sm:left-6 z-40 px-3 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs flex items-center gap-1.5 shadow-lg transition-all duration-300 cursor-pointer">
+        <span id="change-pet-emoji">🍊</span>
+        <span class="hidden sm:inline">Ganti teman</span>
+    </button>
+
+    <!-- TEMAN PELIHARAAN GLOBAL (Jalan di bawah, sesekali melompat ke surat lalu balik lagi) -->
+    <div id="global-pet-layer" class="hidden fixed left-0 right-0 bottom-3 h-20 pointer-events-none z-30 max-w-2xl mx-auto">
+        <div id="pet-walker" class="absolute bottom-0 left-0 pointer-events-auto cursor-pointer select-none" style="transform: translate3d(0px, 0px, 0px); transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);">
+            <div id="pet-bubble" class="hidden absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-full bg-slate-900/90 text-white text-[11px] shadow-md pointer-events-none"></div>
+            <div id="pet-hearts"></div>
+            <div id="pet-flipper" style="transform-origin: center center; transition: transform 0.25s ease;">
+                <div id="pet-svg-container" class="pet-svg-wrap w-20 h-16 flex items-end justify-center drop-shadow-lg"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TIRAI PEMBUKA -->
+    <div id="curtain-overlay" role="button" aria-label="Buka tirai" tabindex="0" class="fixed inset-0 z-50 flex cursor-pointer select-none overflow-hidden">
+        <div id="curtain-left" class="curtain-panel w-1/2 h-full"></div>
+        <div id="curtain-right" class="curtain-panel w-1/2 h-full"></div>
+        <div id="curtain-text" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-500">
+            <p class="font-mono text-white text-sm sm:text-base md:text-lg tracking-widest drop-shadow-[0_2px_10px_rgba(15,23,42,0.35)]">
+                click here to open<span class="cursor-blink">_</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- TIRAI PENUTUP -->
+    <div id="closing-curtain-overlay" aria-hidden="true" class="fixed inset-0 z-50 hidden overflow-hidden cursor-default">
+        <div id="closing-curtain-left" class="curtain-panel w-1/2 h-full curtain-open-left"></div>
+        <div id="closing-curtain-right" class="curtain-panel w-1/2 h-full curtain-open-right"></div>
+        <div id="closing-curtain-content" class="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-700 pointer-events-none">
+            <div class="max-w-md w-full bg-white/85 backdrop-blur-md border border-white/90 rounded-3xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.28)] px-7 py-9 sm:px-10 sm:py-11 text-slate-800">
+                <span class="inline-block text-[11px] tracking-[0.22em] uppercase text-sky-700/80 font-medium mb-4">Sampai di Sini</span>
+                <h2 id="closing-curtain-title" class="font-serif text-2xl sm:text-3xl text-slate-900 font-medium leading-snug mb-3"></h2>
+                <p id="closing-curtain-message" class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-5"></p>
+                <p id="closing-curtain-signature" class="font-hand text-2xl text-slate-800 mb-7"></p>
+                <button id="closing-restart-btn" type="button" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 text-sm font-medium shadow-md transition-all duration-300 cursor-pointer">
+                    <span>Kembali ke awal</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- OVERLAY KUE ULANG TAHUN (TETAP SEPERTI AWAL) -->
+    <div id="birthday-cake-overlay" class="fixed inset-0 z-40 hidden items-center justify-center bg-midnight-950/65 backdrop-blur-sm transition-opacity duration-700 p-4 overflow-hidden">
+        <div id="fullscreen-balloon-layer" class="absolute inset-0 pointer-events-none z-0 overflow-hidden"></div>
+        <div id="cake-stage" class="relative z-10 flex flex-col items-center justify-center text-center max-w-sm w-full py-6">
+            <div id="cake-glow" class="absolute w-64 h-64 rounded-full bg-amber-200/20 blur-3xl transition-all duration-700 pointer-events-none"></div>
+            <div id="cake-effects-layer" class="absolute inset-0 pointer-events-none overflow-visible"></div>
+            <button id="birthday-cake-btn" type="button" aria-label="Tiup lilin ulang tahun" class="relative z-10 cursor-pointer transition-transform duration-300 hover:scale-105 focus:outline-none">
+                <svg viewBox="0 0 220 190" class="w-52 h-44 sm:w-60 sm:h-52 drop-shadow-[0_18px_30px_rgba(0,0,0,0.35)]">
+                    <ellipse cx="110" cy="164" rx="84" ry="15" fill="#e2e8f0" />
+                    <ellipse cx="110" cy="160" rx="76" ry="12" fill="#f8fafc" />
+                    <rect x="44" y="100" width="132" height="58" rx="14" fill="#fde68a" />
+                    <rect x="44" y="128" width="132" height="8" fill="#fef3c7" opacity="0.8" />
+                    <ellipse cx="110" cy="100" rx="66" ry="14" fill="#fef9c3" />
+                    <path d="M44 100 Q54 122 64 106 Q74 126 88 108 Q102 128 116 106 Q130 124 144 108 Q160 124 176 100 L176 106 Q160 100 44 106 Z" fill="#fffbeb" />
+                    <rect x="76" y="64" width="10" height="36" rx="4" fill="#bae6fd" />
+                    <rect x="105" y="58" width="10" height="42" rx="4" fill="#fbcfe8" />
+                    <rect x="134" y="64" width="10" height="36" rx="4" fill="#bbf7d0" />
+                    <line x1="81" y1="64" x2="81" y2="57" stroke="#78350f" stroke-width="2" stroke-linecap="round" />
+                    <line x1="110" y1="58" x2="110" y2="51" stroke="#78350f" stroke-width="2" stroke-linecap="round" />
+                    <line x1="139" y1="64" x2="139" y2="57" stroke="#78350f" stroke-width="2" stroke-linecap="round" />
+                    <path id="flame-1" class="candle-flame" d="M81 39 C75 47 75 55 81 58 C87 55 87 47 81 39 Z" fill="#fbbf24" />
+                    <path id="flame-2" class="candle-flame" style="animation-delay: 0.15s;" d="M110 33 C104 41 104 49 110 52 C116 49 116 41 110 33 Z" fill="#f59e0b" />
+                    <path id="flame-3" class="candle-flame" style="animation-delay: 0.3s;" d="M139 39 C133 47 133 55 139 58 C145 55 145 47 139 39 Z" fill="#fbbf24" />
+                    <g id="cake-smoke" class="hidden">
+                        <circle cx="81" cy="52" r="5" fill="#e2e8f0" class="smoke-puff" />
+                        <circle cx="110" cy="46" r="6" fill="#e2e8f0" class="smoke-puff" style="animation-delay: 0.1s;" />
+                        <circle cx="139" cy="52" r="5" fill="#e2e8f0" class="smoke-puff" style="animation-delay: 0.2s;" />
+                    </g>
+                </svg>
+            </button>
+            <p id="cake-hint" class="relative z-10 mt-3 text-base sm:text-lg font-serif italic text-amber-50 drop-shadow">
+                Ketuk kuenya untuk meniup lilin ✨
+            </p>
+        </div>
+    </div>
+
+    <!-- LATAR LANGIT MALAM -->
+    <div id="sky-container" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="cloud-layer w-[420px] h-[180px] top-[12%] left-[5%]" style="animation-duration: 28s;"></div>
+        <div class="cloud-layer w-[520px] h-[220px] top-[52%] right-[0%]" style="animation-duration: 36s; animation-delay: -6s;"></div>
+        <div class="cloud-layer w-[380px] h-[160px] bottom-[8%] left-[18%]" style="animation-duration: 32s; animation-delay: -12s;"></div>
+    </div>
+
+    <!-- CONTAINER UTAMA -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto py-6">
+
+        <!-- 0. HALAMAN PILIH TEMAN PELIHARAAN -->
+        <section id="pet-select-section" class="visible-state fade-transition w-full">
+            <div class="paper-card rounded-2xl sm:rounded-3xl p-7 sm:p-11 md:p-12 text-slate-800 text-center">
+                <div class="washi-tape"></div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[11px] tracking-[0.2em] uppercase mb-5">
+                    <span>Sebelum Mulai</span>
+                </div>
+                <h1 class="font-serif text-2xl sm:text-4xl text-slate-900 font-medium leading-tight mb-3">
+                    Pilih satu teman kecil untuk menemanimu
+                </h1>
+                <p class="text-slate-500 text-xs sm:text-sm max-w-md mx-auto leading-relaxed mb-8">
+                    Dia akan menemanimu selama membaca semua pesan. Kamu juga bisa menyentuh/berinteraksi sama dia kapan saja.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl mx-auto">
+                    <button type="button" data-pet="capybara" class="pet-choice-card group p-5 rounded-2xl border-2 border-slate-200/90 bg-white hover:border-amber-400 hover:bg-amber-50/50 transition-all duration-300 flex flex-col items-center cursor-pointer">
+                        <div class="w-20 h-16 flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-110" id="preview-capybara"></div>
+                        <span class="font-serif text-lg font-medium text-slate-900">Capybara</span>
+                        <span class="text-[11px] text-slate-500 mt-0.5">Tenang & santai 🍊</span>
+                    </button>
+
+                    <button type="button" data-pet="cat" class="pet-choice-card group p-5 rounded-2xl border-2 border-slate-200/90 bg-white hover:border-orange-400 hover:bg-orange-50/50 transition-all duration-300 flex flex-col items-center cursor-pointer">
+                        <div class="w-20 h-16 flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-110" id="preview-cat"></div>
+                        <span class="font-serif text-lg font-medium text-slate-900">Kucing Oren</span>
+                        <span class="text-[11px] text-slate-500 mt-0.5">Hangat & manja 🐱</span>
+                    </button>
+
+                    <button type="button" data-pet="duck" class="pet-choice-card group p-5 rounded-2xl border-2 border-slate-200/90 bg-white hover:border-yellow-400 hover:bg-yellow-50/50 transition-all duration-300 flex flex-col items-center cursor-pointer">
+                        <div class="w-20 h-16 flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-110" id="preview-duck"></div>
+                        <span class="font-serif text-lg font-medium text-slate-900">Anak Bebek</span>
+                        <span class="text-[11px] text-slate-500 mt-0.5">Ceria & lincah 🐥</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. HALAMAN PERTANYAAN AWAL -->
+        <section id="cover-section" class="hidden-state fade-transition w-full hidden">
+            <div class="paper-card rounded-2xl sm:rounded-3xl p-7 sm:p-12 md:p-14 text-slate-800 text-center">
+                <div class="washi-tape"></div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-sky-800 text-[11px] tracking-[0.2em] uppercase mb-6">
+                    <span>Sebelum Kamu Membaca</span>
+                </div>
+                <h1 id="cover-title" class="font-serif text-3xl sm:text-4xl md:text-[42px] text-slate-900 font-medium leading-tight mb-5"></h1>
+                <p id="cover-subtitle" class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-9 font-normal"></p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
+                    <button id="cover-decline-btn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-full bg-transparent hover:bg-slate-100 border border-slate-300 text-slate-600 hover:text-slate-800 text-sm transition-all duration-300">
+                        I'm sorry, I can't read this
+                    </button>
+                    <button id="cover-accept-btn" type="button" class="w-full sm:w-auto group inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 font-medium text-sm shadow-md transition-all duration-300">
+                        <span>Yes, It's okay</span>
+                        <svg class="w-4 h-4 text-sky-200 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SURAT PERMINTAAN MAAF -->
+        <section id="letter-section" class="hidden-state fade-transition w-full hidden">
+            <article class="paper-card rounded-2xl sm:rounded-3xl p-7 sm:p-12 md:p-14 text-slate-800">
+                <div class="washi-tape"></div>
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-7">
+                    <span class="text-xs tracking-[0.2em] uppercase text-slate-400">Sebuah Permintaan Maaf</span>
+                    <span id="letter-date" class="text-sm font-serif italic text-slate-400"></span>
+                </div>
+                <div class="space-y-5 text-slate-700 leading-[1.9] text-[15px] sm:text-base">
+                    <h2 id="letter-greeting" class="font-serif text-2xl sm:text-3xl text-slate-900 font-medium mb-2"></h2>
+                    <p id="letter-p1"></p>
+                    <p id="letter-p2"></p>
+                    <p id="letter-p3"></p>
+                    <div class="pt-4">
+                        <p id="letter-closing" class="text-slate-700 mb-2"></p>
+                        <p id="letter-signature" class="font-hand text-2xl sm:text-3xl text-slate-900"></p>
+                    </div>
+                </div>
+                <div class="mt-11 pt-7 border-t border-slate-200/80 flex flex-col items-center text-center space-y-5">
+                    <p id="letter-question" class="font-serif italic text-base sm:text-lg text-slate-600 max-w-md leading-relaxed"></p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
+                        <button id="stop-here-btn" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-transparent hover:bg-slate-100 border border-slate-300 text-slate-600 hover:text-slate-800 text-sm transition-all duration-300">
+                            Cukup sampai di sini saja
+                        </button>
+                        <button id="continue-to-hub-btn" type="button" class="w-full sm:w-auto group inline-flex items-center justify-center gap-2.5 px-7 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 text-sm transition-all duration-300 shadow-sm">
+                            <span>Aku ingin tahu kelanjutannya</span>
+                            <svg class="w-4 h-4 text-sky-200 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <div class="text-center mt-6">
+                <button id="back-to-cover-btn" type="button" class="text-xs text-sky-100/75 hover:text-white transition-colors tracking-wide">
+                    &larr; Kembali ke pertanyaan awal
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. MENU 3 ALUR -->
+        <section id="hub-section" class="hidden-state fade-transition w-full hidden">
+            <article class="paper-card rounded-2xl sm:rounded-3xl p-7 sm:p-12 md:p-14 text-slate-800">
+                <div class="washi-tape"></div>
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-7">
+                    <span class="text-xs tracking-[0.2em] uppercase text-slate-400">Tiga Hal yang Ingin Kusampaikan</span>
+                    <span id="read-progress" class="text-sm font-serif italic text-slate-400">0 dari 3 dibaca</span>
+                </div>
+                <div class="text-center max-w-lg mx-auto mb-8">
+                    <h2 class="font-serif text-2xl sm:text-3xl text-slate-900 font-medium leading-snug mb-2">
+                        Pilih mana yang mau kamu baca lebih dulu
+                    </h2>
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        Kamu bisa negbaca satu per satu dengan tenang, ga harus sampe habis kok, sebisanya kamu aja.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 gap-4">
+                    <button type="button" data-path="reason" class="path-card group text-left p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/80 hover:bg-sky-50/70 hover:border-sky-300/80 transition-all duration-300">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-1.5">
+                                    <span class="text-xs font-medium tracking-wider uppercase text-sky-700/80">01</span>
+                                    <span id="badge-reason" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200/80">Sudah dibaca</span>
+                                </div>
+                                <h3 class="font-serif text-xl text-slate-900 font-medium">Jujur Soal Sikapku</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Kejujuran tentang kenapa aku memilih diam dan menjauh dulu.</p>
+                            </div>
+                            <svg class="w-5 h-5 text-slate-300 group-hover:text-sky-500 shrink-0 mt-1 transition-all duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </button>
+                    <button type="button" data-path="birthday" class="path-card group text-left p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/80 hover:bg-sky-50/70 hover:border-sky-300/80 transition-all duration-300">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-1.5">
+                                    <span class="text-xs font-medium tracking-wider uppercase text-sky-700/80">02</span>
+                                    <span id="badge-birthday" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200/80">Sudah dibaca</span>
+                                </div>
+                                <h3 class="font-serif text-xl text-slate-900 font-medium">Tentang Ulang Tahunmu</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Sebuah ucapan lebih awal untuk harimu di bulan Januari nanti.</p>
+                            </div>
+                            <svg class="w-5 h-5 text-slate-300 group-hover:text-sky-500 shrink-0 mt-1 transition-all duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </button>
+                    <button type="button" data-path="final" class="path-card group text-left p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/80 hover:bg-sky-50/70 hover:border-sky-300/80 transition-all duration-300">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-1.5">
+                                    <span class="text-xs font-medium tracking-wider uppercase text-sky-700/80">03</span>
+                                    <span id="badge-final" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200/80">Sudah dibaca</span>
+                                </div>
+                                <h3 class="font-serif text-xl text-slate-900 font-medium">Ungkapan Terakhir Dariku</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">Beberapa kata penutup dari diriku sendiri untuk kita berdua.</p>
+                            </div>
+                            <svg class="w-5 h-5 text-slate-300 group-hover:text-sky-500 shrink-0 mt-1 transition-all duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+                <div id="all-read-container" class="hidden mt-8 pt-6 border-t border-slate-200/80 text-center">
+                    <p class="text-xs text-slate-500 mb-3">Semua sudah terbaca. Ada satu hal kecil lagi sebelum selesai.</p>
+                    <button id="to-bubble-btn" type="button" class="group inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 text-sm transition-all duration-300 shadow-sm">
+                        <span>Lanjut ke halaman terakhir</span>
+                        <svg class="w-4 h-4 text-sky-200 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </article>
+            <div class="text-center mt-6">
+                <button id="hub-to-letter-btn" type="button" class="text-xs text-sky-100/75 hover:text-white transition-colors tracking-wide">
+                    &larr; Kembali ke surat sebelumnya
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. DETAIL MASING-MASING ALUR -->
+        <section id="detail-section" class="hidden-state fade-transition w-full hidden">
+            <article id="detail-card" class="paper-card rounded-2xl sm:rounded-3xl p-7 sm:p-12 md:p-14 text-slate-800 overflow-hidden">
+                <div class="washi-tape"></div>
+                <div id="butterfly-layer" class="hidden absolute inset-0 pointer-events-none z-20 overflow-hidden rounded-2xl sm:rounded-3xl"></div>
+                <!-- Layer anak ayam tambahan keliling surat (khusus Alur 2) -->
+                <div id="birthday-chick-layer" class="hidden absolute inset-0 pointer-events-none z-20 overflow-hidden rounded-2xl sm:rounded-3xl"></div>
+
+                <!-- Dekorasi Bunting & Kilau Megah Khusus Surat Ulang Tahun -->
+                <div id="birthday-grand-decor" class="hidden relative z-10 -mx-3 sm:-mx-6 -mt-2 mb-5 select-none pointer-events-none">
+                    <svg viewBox="0 0 640 88" class="w-full h-auto overflow-visible">
+                        <path d="M12 10 Q160 52 320 26 Q480 54 628 10" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="4 3" opacity="0.7" />
+                        <g class="bunting-group">
+                            <polygon points="48,16 74,18 60,54" fill="#fde047" stroke="#eab308" stroke-width="1" />
+                            <polygon points="94,25 122,27 108,65" fill="#93c5fd" stroke="#3b82f6" stroke-width="1" />
+                            <polygon points="144,32 172,32 158,70" fill="#fbcfe8" stroke="#ec4899" stroke-width="1" />
+                            <polygon points="196,35 224,33 210,70" fill="#ddd6fe" stroke="#8b5cf6" stroke-width="1" />
+                            <polygon points="248,32 276,29 262,65" fill="#fde68a" stroke="#d97706" stroke-width="1" />
+                        </g>
+                        <g class="bunting-group" style="animation-delay: 0.7s;">
+                            <polygon points="364,28 392,31 378,66" fill="#a7f3d0" stroke="#10b981" stroke-width="1" />
+                            <polygon points="416,33 444,35 430,70" fill="#fde047" stroke="#eab308" stroke-width="1" />
+                            <polygon points="468,32 496,29 482,66" fill="#fbcfe8" stroke="#ec4899" stroke-width="1" />
+                            <polygon points="518,26 546,22 532,58" fill="#93c5fd" stroke="#3b82f6" stroke-width="1" />
+                            <polygon points="566,18 592,14 579,48" fill="#ddd6fe" stroke="#8b5cf6" stroke-width="1" />
+                        </g>
+                        <g class="bday-sparkle" transform="translate(320, 14)">
+                            <path d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3 Z" fill="#f59e0b" />
+                        </g>
+                    </svg>
+                    <div class="flex items-center justify-center gap-2 -mt-2">
+                        <span class="h-px w-10 bg-amber-300/80"></span>
+                        <span class="text-[11px] tracking-[0.26em] uppercase text-amber-800/90 font-medium">✦ Golden January Edition ✦</span>
+                        <span class="h-px w-10 bg-amber-300/80"></span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-5">
+                    <span id="detail-label" class="text-xs tracking-[0.2em] uppercase text-slate-400"></span>
+                    <span class="text-sm font-serif italic text-slate-400">Dari hati ke hati</span>
+                </div>
+
+                <div id="birthday-cake-hint" class="hidden mb-5 flex items-center justify-between gap-3 rounded-xl bg-amber-50/95 border border-amber-300/80 px-4 py-2.5 text-xs text-amber-900 shadow-sm">
+                    <span>✨ Semoga semua hal baik datang di usia barumu.</span>
+                    <button id="replay-cake-btn" type="button" class="shrink-0 underline underline-offset-2 hover:text-amber-950 transition-colors cursor-pointer">
+                        Lihat kue lagi
+                    </button>
+                </div>
+
+                <div id="reason-fog-hint" class="hidden mb-5 rounded-xl bg-sky-50/80 border border-sky-200/70 px-4 py-2.5 text-xs text-sky-800">
+                    Geser perlahan ke bawah, kabut tipis di setiap paragraf akan terbuka seiring kamu membacanya.
+                </div>
+
+                <div id="detail-text-area" class="relative z-10 space-y-5 text-slate-700 leading-[1.9] text-[15px] sm:text-base pb-4">
+                    <h2 id="detail-title" class="font-serif text-2xl sm:text-3xl md:text-[34px] text-slate-900 font-medium leading-snug mb-3"></h2>
+                    <div id="detail-body" class="space-y-4"></div>
+                </div>
+
+                <!-- Ketiga Hewan Pilihan Interaktif di Area Surat Alur 2 -->
+                <div id="birthday-letter-pets" class="hidden relative z-10 mt-6 pt-5 border-t border-amber-300/70 rounded-2xl bg-amber-50/50 px-3 pb-3">
+                    <div class="text-center text-[10px] tracking-[0.2em] uppercase text-amber-800/75 mb-3">✦ Ketuk Hewannya untuk Berinteraksi ✦</div>
+                    <div class="grid grid-cols-3 gap-2 items-end text-center">
+                        <button type="button" data-letter-pet="capybara" class="letter-pet-btn relative flex flex-col items-center rounded-xl py-2 px-1 hover:bg-amber-100/70 active:scale-95 transition cursor-pointer focus:outline-none">
+                            <span id="letter-bubble-capybara" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 mb-1 shadow-xs">santai~</span>
+                            <div class="letter-pet-hearts" data-hearts="capybara"></div>
+                            <div id="letter-pet-capybara" class="letter-pet-capy"></div>
+                        </button>
+                        <button type="button" data-letter-pet="cat" class="letter-pet-btn relative flex flex-col items-center rounded-xl py-2 px-1 hover:bg-orange-100/70 active:scale-95 transition cursor-pointer focus:outline-none">
+                            <span id="letter-bubble-cat" class="text-[10px] px-2 py-0.5 rounded-full bg-orange-100 text-orange-900 mb-1 shadow-xs">meow!</span>
+                            <div class="letter-pet-hearts" data-hearts="cat"></div>
+                            <div id="letter-pet-cat" class="letter-pet-cat"></div>
+                        </button>
+                        <button type="button" data-letter-pet="duck" class="letter-pet-btn relative flex flex-col items-center rounded-xl py-2 px-1 hover:bg-yellow-100/70 active:scale-95 transition cursor-pointer focus:outline-none">
+                            <span id="letter-bubble-duck" class="text-[10px] px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-900 mb-1 shadow-xs">kwek!</span>
+                            <div class="letter-pet-hearts" data-hearts="duck"></div>
+                            <div id="letter-pet-duck" class="letter-pet-duck"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Taman Bunga Khusus Alur 3 -->
+                <div id="final-garden-layer" class="hidden mt-6 -mx-2 sm:-mx-4 pt-2 flex items-end justify-center overflow-hidden rounded-b-xl">
+                    <svg id="garden-svg" viewBox="0 0 560 95" class="w-full h-auto max-h-24">
+                        <path d="M0 95 Q140 78 280 86 Q420 76 560 95 Z" fill="#bbf7d0" opacity="0.65" />
+                        <path d="M0 95 Q120 82 280 90 Q440 80 560 95 Z" fill="#86efac" opacity="0.55" />
+                        <g class="flower-stem" style="animation-delay: 0.2s;">
+                            <line x1="48" y1="92" x2="48" y2="42" stroke="#16a34a" stroke-width="2" />
+                            <circle class="flower-head" cx="48" cy="40" r="4" fill="#c4b5fd" /><circle cx="44" cy="46" r="3.5" fill="#a78bfa" />
+                            <circle cx="52" cy="48" r="3.5" fill="#c4b5fd" /><circle cx="48" cy="54" r="3.5" fill="#a78bfa" />
+                        </g>
+                        <g class="flower-stem" style="animation-delay: 0.5s;">
+                            <line x1="102" y1="92" x2="102" y2="48" stroke="#16a34a" stroke-width="2.2" />
+                            <path class="flower-head" d="M91 48 Q91 32 102 36 Q113 32 113 48 Q102 58 91 48 Z" fill="#93c5fd" />
+                        </g>
+                        <g class="flower-stem" style="animation-delay: 0.8s;">
+                            <line x1="160" y1="92" x2="160" y2="46" stroke="#15803d" stroke-width="2.2" />
+                            <g class="flower-head" transform="translate(160, 44)">
+                                <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+                                <ellipse cx="0" cy="9" rx="4" ry="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+                                <ellipse cx="-9" cy="0" rx="8" ry="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+                                <ellipse cx="9" cy="0" rx="8" ry="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+                                <circle cx="0" cy="0" r="5" fill="#facc15" />
+                            </g>
+                        </g>
+                        <g class="flower-stem" style="animation-delay: 0.1s;">
+                            <line x1="235" y1="92" x2="235" y2="34" stroke="#15803d" stroke-width="3" />
+                            <g class="flower-head" transform="translate(235, 32)">
+                                <ellipse cx="0" cy="-14" rx="5" ry="11" fill="#facc15" /><ellipse cx="0" cy="14" rx="5" ry="11" fill="#facc15" />
+                                <ellipse cx="-14" cy="0" rx="11" ry="5" fill="#facc15" /><ellipse cx="14" cy="0" rx="11" ry="5" fill="#facc15" />
+                                <ellipse cx="-10" cy="-10" rx="5" ry="10" transform="rotate(-45 -10 -10)" fill="#fde047" />
+                                <ellipse cx="10" cy="-10" rx="5" ry="10" transform="rotate(45 10 -10)" fill="#fde047" />
+                                <ellipse cx="-10" cy="10" rx="5" ry="10" transform="rotate(45 -10 10)" fill="#fde047" />
+                                <ellipse cx="10" cy="10" rx="5" ry="10" transform="rotate(-45 10 10)" fill="#fde047" />
+                                <circle cx="0" cy="0" r="9" fill="#78350f" />
+                            </g>
+                        </g>
+                        <g class="flower-stem" style="animation-delay: 0.6s;">
+                            <line x1="325" y1="92" x2="325" y2="42" stroke="#15803d" stroke-width="2.6" />
+                            <g class="flower-head" transform="translate(325, 40)">
+                                <ellipse cx="0" cy="-12" rx="4.5" ry="9" fill="#facc15" /><ellipse cx="0" cy="12" rx="4.5" ry="9" fill="#facc15" />
+                                <ellipse cx="-12" cy="0" rx="9" ry="4.5" fill="#facc15" /><ellipse cx="12" cy="0" rx="9" ry="4.5" fill="#facc15" />
+                                <ellipse cx="-8" cy="-8" rx="4" ry="8" transform="rotate(-45 -8 -8)" fill="#fde047" />
+                                <ellipse cx="8" cy="-8" rx="4" ry="8" transform="rotate(45 8 -8)" fill="#fde047" />
+                                <ellipse cx="-8" cy="8" rx="4" ry="8" transform="rotate(45 -8 8)" fill="#fde047" />
+                                <ellipse cx="8" cy="8" rx="4" ry="8" transform="rotate(-45 8 8)" fill="#fde047" />
+                                <circle cx="0" cy="0" r="7.5" fill="#78350f" />
+                            </g>
+                        </g>
+                        <g class="flower-stem" style="animation-delay: 0.9s;">
+                            <line x1="400" y1="92" x2="400" y2="48" stroke="#15803d" stroke-width="2.2" />
+                            <g class="flower-head" transform="translate(400, 46)">
+                                <ellipse cx="0" cy="-9" rx="4" ry="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+                                <ellipse cx="0" cy="9" rx="4" ry="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+                                <ellipse cx="-9" cy="0" rx="8" ry="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+                                <ellipse cx="9" cy="0" rx="8" ry="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.6" />
+                                <circle cx="0" cy="0" r="5" fill="#facc15" />
+                            </g>
+                        </g>
+                        <g class="flower-stem" style="animation-delay: 0.3s;">
+                            <line x1="458" y1="92" x2="458" y2="50" stroke="#16a34a" stroke-width="2.2" />
+                            <path class="flower-head" d="M447 50 Q447 34 458 38 Q469 34 469 50 Q458 60 447 50 Z" fill="#fbcfe8" />
+                        </g>
+                        <g class="flower-stem" style="animation-delay: 0.7s;">
+                            <line x1="512" y1="92" x2="512" y2="44" stroke="#16a34a" stroke-width="2" />
+                            <circle class="flower-head" cx="512" cy="42" r="4" fill="#c4b5fd" /><circle cx="508" cy="48" r="3.5" fill="#a78bfa" />
+                            <circle cx="516" cy="50" r="3.5" fill="#c4b5fd" /><circle cx="512" cy="56" r="3.5" fill="#a78bfa" />
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 mt-8 pt-7 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <button id="back-to-hub-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-transparent hover:bg-slate-100 border border-slate-300 text-slate-600 hover:text-slate-900 text-sm transition-colors">
+                        <span>&larr; Kembali ke pilihan</span>
+                    </button>
+                    <button id="detail-to-bubble-btn" type="button" class="hidden w-full sm:w-auto px-6 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 text-sm transition-colors shadow-sm">
+                        Lanjut ke halaman terakhir
+                    </button>
+                </div>
+            </article>
+        </section>
+
+        <!-- 5. HALAMAN BUBBLE WRAP -->
+        <section id="bubble-section" class="hidden-state fade-transition w-full hidden">
+            <article class="paper-card rounded-2xl sm:rounded-3xl p-7 sm:p-10 md:p-12 text-slate-800">
+                <div class="washi-tape"></div>
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-6">
+                    <span class="text-xs tracking-[0.2em] uppercase text-slate-400">Bubble Wrap Kecil Untukmu</span>
+                    <span id="bubble-counter" class="text-xs font-mono text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200/70">0 / 20</span>
+                </div>
+                <div class="text-center max-w-md mx-auto mb-7">
+                    <h2 id="bubble-title" class="font-serif text-2xl sm:text-3xl text-slate-900 font-medium leading-snug mb-2"></h2>
+                    <p id="bubble-subtitle" class="text-xs sm:text-sm text-slate-500 leading-relaxed"></p>
+                </div>
+                <div class="bg-slate-100/80 border border-slate-200/90 rounded-2xl p-4 sm:p-6 shadow-inner">
+                    <div id="bubble-grid" class="grid grid-cols-5 gap-3 sm:gap-4 max-w-sm mx-auto"></div>
+                </div>
+                <div class="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <button id="bubble-back-btn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-transparent hover:bg-slate-100 border border-slate-300 text-slate-600 hover:text-slate-800 text-sm transition-colors">
+                        &larr; Kembali
+                    </button>
+                    <button id="bubble-finish-btn" type="button" class="w-full sm:w-auto px-7 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-ivory-50 text-sm font-medium shadow-sm transition-colors">
+                        Selesai
+                    </button>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <script>
+        const CONFIG = {
+            recipient: "Monnn🦋",
+            sender: "Gyu",
+            dateLabel: "Desember 2026",
+            music: {
+                src: 'Seasons.mp3',
+                birthdaySrc: 'Birthday song.mp3',
+                finalSrc: 'Final song.mp3',
+                title: 'Wave to Earth - Seasons',
+                birthdayTitle: 'Birthday Song',
+                finalTitle: 'Final Song',
+                volume: 0.3
+            },
+
+            coverTitle: "Are you sure you really want to read this?",
+            coverSubtitle: "This might take a long time, so if you’d rather not read it, that’s totally fine. I just wanted to say sorry and I hope you're always happy",
+
+            letterP1: "Aku tau mungkin pesan ini kerasa tiba-tiba banget buat kamu, dan wajar banget kalo kamu ngerasa aneh, kaget, atau bahkan bingung pas baca ini sekarang. Jujur, aku nulis ini sebenernya sempat mikir berkali-kali dulu, tapi akhirnya aku mutusin buat tetep nyampein ini ke kamu. Aku cuma pingin jujur dan ngomong apa adanya soal sikapku yang waktu itu tiba-tiba ngilang tanpa kabar sama sekali. Ga ada maksud buat nyalahin siapa pun, cari-cari pembenaran, atau nuntut kamu buat bales kok. ini pure permintaan maaf yang bener-bener dari aku pribadi.",
+            letterP2: "Aku sadar banget harusnya dari dulu aku langsung ngomong aja baik-baik ke kamu tanpa harus repot-repot bikin kaya gini di sela-sela perkuliahanku kemaren. Sebenernya, dari awal aku tuh emang ada niatan buat ngajak kamu ketemu di suatu tempat buat nyelesain semuanya secara langsung, karna jujur aku ngerasa bersalah banget dan ga tenang kalo masalah ini dibiarin gantung gitu aja. Tapi habis kita ketemu kemaren waktu reuni, suasananya bener-bener kerasa canggung banget dan aku jadi ga enak sendiri buat ngomong langsung ke kamu. Aku juga masih inget banget kalo sebenernya kamu ga terlalu nyaman kalo diajak buat deep talk secara langsung, apalagi ngebahas hal yang udah lalu kaya gini.",
+            letterP3: "Aku juga paham banget sih, mungkin di mata kamu ini keliatan aneh dan ga masuk akal karna tiba-tiba banget aku muncul lagi cuma buat bikin surat panjang kaya gini. Bahkan aku sempat mikir jangan-jangan ini malah ngeganggu waktu kamu. Tapi di sini aku bener-bener cuma pingin minta maaf aja tanpa ada maksud apapun. Aku ga pingin bikin kamu ngerasa terbebani atau harus mikirin macem-macem setelah baca ini. \n\nAku yakin banget kalo kita paksain ketemu dan ngobrolin hal ini secara langsung, yang ada malah bakalan kerasa awkward, canggung, dan bikin kamu makin ga nyaman. Jadi yaudah, aku kepikiran buat bikin surat ini biar aku tetep bisa nyampein semuanya dengan tenang dan kita bisa tetep ada interaksi yang baik, meskipun cuma lewat ketikan kaya gini. Setidaknya, kamu bisa bacanya pas kamu lagi santai aja.",
+            letterClosing: "Sekali lagi, aku minta maaf yang sebesar-besarnya buat semua yang udah pernah aku lakuin ke kamu.",
+            letterQuestion: "Kalau kamu siap baca alasannya, ada sedikit lanjutan setelah page ini. Tapi kalau nggak, sampai di sini juga nggak apa-apa banget.",
+
+            reasonTitle: "Jujur soal sikapku",
+            reasonBody: "Jujur ya, kalo diceritain semua secara singkat, aku inget banget pas awal deket sama kamu, dipikiranku tu ga pernah bener-bener tenang. Tiap kita deket, di kepalaku selalu kebayang kamu tertekan gara-gara dicengin sama anak-anak kelas. Rasanya kaya ada yang kurang nyaman tiap kita ngobrol atau keliatan bareng, jadi aku sendiri juga ga pernah bener-bener tenang.\n\nAnehnya, di sela-sela rasa canggung itu, tiap ada kegiatan sekolah bareng entah itu tugas kelompok, sampe ngerjain properti buat acara-acara sekolah, aku malah ngerasa kita jadi makin deket dan ada momen-momen kecil yang bikin nyambung. Trus di beberapa kesempatan kamu juga keliatan seneng. Tapi ya tetep aja, rasa ga tenag itu ga pernah bener-bener ilang. kadang aku ngerasa kamu nahan rasa ga nyaman, padahal bisa jadi itu cuma tebakan kepalaku sendiri.\n\nGara-gara itu juga, pas ada omongan dari temenmu yang bilang posisinya 50-50, katanya kalo aku ngedeket kamu bakal welcome, tapi kalo ngejauh ya kamu biarin aja. Itu malah bikin aku bingung harus gimana dan ujung-ujungnya malah bikin aku mindur duluan. Aku ngerasa ga ada ruang buat maju lebih jauh, apalagi dari awal kamu udah keliatan tertekan gegara anak-anak kelas.\n\nDari situ aku ngerasa makin nggak pantes buat maksa maju. Itu salahku sendiri yang kecepetan nyimpulin dan takut bikin keadaan makin nggak enak buat kamu. Sebelumnya, pas aku ngerasa kamu keliatan lebih terbuka tentang perasaanmu ke aku, aku udah keburu mikir buat ninggalin kamu pelan-pelan, bukannya aku ga peduli ke kamu sama sekali, cuma takut bikin kamu makin ngerasa tertekan dan aku ngerasa percuma aja kalo ujungnya ngambang.\n\nPas udah hampir kelulusan di bulan Mei, aku baru ngerasa kamu udah ga setertekan dulu. Di situ aku ngerasa nanggung banget sih, di satu sisi keliatan lebih lega buat kamu, tapi di sisi lain aku udah keburu nahan diri kejauhan sampe akhirnya bener-bener buat mutusin ngilang.\n\nUjung-ujungnya aku milih ngilang beneran, karena waktu itu aku juga lagi sering-seringnya ovt sendiri. Semua skenario jelek kupelihara di kepala sampe lupa ngecek langsung ke kamu, dan pas sadar, rasa bersalahnya baru kerasa penuh karena aku pergi gitu aja tanpa pernah ngomongin apa yang sebenernya bikin aku milih ngejauh.",
+            birthdayTitle: "Selamat ulang tahun lebih awal untuk bulan Januari nanti",
+            birthdayBody: "Aku masih inget banget ulang tahunmu sebentar lagi, di tanggal 22 Januari kan. Rasanya cepet banget ya waktu berlalu, tau-tau udah mau masuk ke hari ulang tahunmu lagi aja. Sebelum harimu bener-bener tiba, aku pingin ngucapin selamat ulang tahun lebih awal aja di sini. Jujur, kenapa aku pilih ngucapin sekarang, ya karna aku sadar kemungkinan besar aku ga akan bisa atau ga punya kesempatan lagi buat bilang langsung tepat di hari ulang tahunmu nanti, wkwk. Jadi mumpung sekarang aku masih bisa nyampein lewat tulisan ini, aku pingin pastiin aku udah ngucapin doa-doa baik buat kamu.\n\nSemoga di usia yang baru nanti, semuanya kerasa jauh lebih ringan, tenang, dan nyenengin buat kamu. Semoga kamu selalu dikelilingin hal-hal baik, dipertemuin sama orang-orang yang bener-bener tulus sayang dan hargain kamu, kesehatan yang selalu terjaga, langkah yang enteng, dan ketenangan di setiap keputusan besar maupun kecil yang bakal kamu ambil ke depannya.\n\nSemoga setiap rencana, target, atau hal-hal baik yang lagi kamu usahain sekarang bisa diperlancar satu per satu tanpa ada kendala yang bikin kamu pusing. Aku juga tau hidup ga selalu mulus, jadi kalaupun nanti di tengah jalan ada hari-hari yang kerasa berat banget, bikin capek, atau ga sesuai sama ekspektasimu, semoga kamu selalu dikuatin dan selalu ada hal-hal kecil yang bikin kamu bisa senyum lagi.\n\nOh iya, jangan lupa istirahat yang cukup dan tetep jaga dirimu baik-baik ya. Jangan dibiasain begadangnya kalo emang ga ada hal yang mendesak banget, terus jangan ditunda-tunda juga kalo makan, mau kamu lagi ngerasa laper atau nggak, tetep diusahain makan tepat waktu biar ga gampang sakit. Kamu juga butuh waktu buat dirimu sendiri, jadi jangan terlalu keras sama diri sendiri ya. Makasih udah bertahan dan bertumbuh sejauh ini. Selamat menyambut usia baru, Monnn🦋.",
+
+            finalTitle: "Beberapa kata terakhir dari diriku",
+            finalBody: "Setelah nulis semua ini dari awal sampe akhir, jujur aku ngerasa jauh lebih jujur sama diriku sendiri, dan ga bohong itu beneran bikin hatiku kerasa lega banget. Apa pun perasaanmu setelah baca surat ini, entah kamu masih kecewa, marah, bingung, atau bahkan udah biasa aja dan ga peduli lagi, aku bener-bener nerima dan hargain itu sepenuhnya. Kamu berhak banget ngerasain apa pun yang kamu rasain sekarang.\n\nGa ada paksaan sama sekali buat kamu harus bales pesan ini, atau ngerasa kalo semuanya harus langsung baik-baik aja sekarang juga. Aku nulis ini bukan buat nuntut jawaban atau minta kamu langsung maafin aku hari ini. Aku cuma pingin rasa bersalah yang selama ini ngeganjel di pikiranku akhirnya bisa tersampaikan ke kamu dengan tulus dan bener, biar ga jadi beban yang menggantung terus di antara kita.\n\nMakasih banyak ya pernah jadi bagian dari ceritaku dan pernah berbagi banyak waktu serta kenangan yang baik sebelumnya. Aku bener-bener ga pernah nyesel pernah kenal kamu, dan semua hal baik yang pernah kita lewatin dulu bakal tetep jadi bagian yang aku hargain.\n\nI’m sorry that you ended up meeting someone like me, especially since I might have been the very first person you truly wanted to welcome into your life. Yet, in this one and only life you have, you ended up crossing paths with someone like me. I’m sorry that I turned out to be the wrong person for you to fall for. Once again, I’m truly sorry that you had to encounter someone like me.\n\nOh iya, satu pesan terakhir dari aku, stop jadi people pleaser ya. Inget, kamu sendiri juga butuh perhatian, jangan selalu jadi penyembuh buat orang lain. Sesekali bahagiain diri kamu sendiri dulu karna kamu juga berhak banget buat bahagia, dan gapapa kok sesekali nolak permintaan orang kalo emang kamu ga sanggup atau ga suka. Always be happy ya.\n\nSemoga mulai dari hari ini dan seterusnya, kamu selalu bahagia, tenang, dan dikelilingin orang-orang yang bener-bener tulus sayang dan hargain kamu di mana pun langkahmu berada. Dari jauh, aku selalu berharap yang terbaik buat kamu.",
+
+            bubbleTitle: "Pecahkan gelembungnya pelan-pelan",
+            bubbleSubtitle: "Setiap gelembung punya satu pesan singkat buatmu. Anggap saja pelepas lelah sebelum kamu menutup halaman ini.",
+            bubbleMessages: [
+                "Keep shining in your own way ⭐", "Better days are waiting for you 🌅", "Don't forget to laugh today 😄", "You deserve genuine happiness ✨",
+                "You are doing your best 🤍", "Wishing you the softest life ahead ☁️", "Please rest when you're tired 🌙", "Stay healthy and sleep well 🛌",
+                "Stop staying up too late, okay? 🦉", "It's okay to take a break 🛋️", "Don't be too hard on yourself 🧸", "Thank you for being you 🌼",
+                "May your days stay warm ☀️", "You don't have to fix everyone 🩹", "Don't skip your meals, okay? 🍽️", "Good things are coming your way",
+                "You don’t have to carry it all 🫂", "Happy early birthday, by the way 🎂", "Wishing you calm and quiet days 🍵", "Always be happy, Monnn 🦋"
+            ],
+
+            closingTitle: "Terima kasih sudah meluangkan waktumu",
+            closingMessage: "Maaf kalau munculnya agak aneh. Aku nggak minta apa-apa kok, cuma pengen kamu selalu dikelilingin hal baik.",
+        };
+
+        const PET_DATA = {
+            capybara: {
+                emoji: "🍊",
+                heart: "💫",
+                messages: ["santai dulu ya...", "tarik napas pelan-pelan", "semuanya baik-baik saja", "okay I pull up~", "aku temenin di sini"],
+                birthdayReplies: ["HBD Monnn! 🍊", "makin tenang ya~", "jeruk dulu biar seger", "wish terkabul! ✨", "pelan-pelan suksesnya"],
+                svg: (happy = false, party = false) => `
+                <svg viewBox="0 0 90 66" class="w-20 h-16 overflow-visible">
+                    <rect x="20" y="50" width="9" height="10" rx="4" fill="#92623a" />
+                    <rect x="52" y="50" width="9" height="10" rx="4" fill="#92623a" />
+                    <ellipse cx="42" cy="40" rx="28" ry="18" fill="#b07d52" stroke="#7c502c" stroke-width="1.5" />
+                    <rect x="50" y="18" width="30" height="24" rx="10" fill="#b07d52" stroke="#7c502c" stroke-width="1.5" />
+                    <ellipse cx="56" cy="18" rx="4" ry="5" fill="#92623a" stroke="#7c502c" stroke-width="1.2" />
+                    <ellipse cx="74" cy="30" rx="5.5" ry="4" fill="#6b4226" />
+                    ${happy
+                        ? `<path d="M60 27 Q63 23 66 27" fill="none" stroke="#2c1810" stroke-width="2" stroke-linecap="round" />`
+                        : `<line x1="60" y1="26" x2="66" y2="26" stroke="#2c1810" stroke-width="2" stroke-linecap="round" />`
+                    }
+                    <ellipse cx="62" cy="33" rx="3" ry="1.8" fill="#fca5a5" opacity="0.65" />
+                    ${party ? `
+                    <g transform="translate(55, 2) rotate(-8)">
+                        <polygon points="0,16 14,16 7,0" fill="#f472b6" stroke="#be185d" stroke-width="0.9" stroke-linejoin="round" />
+                        <line x1="2.5" y1="10" x2="11.5" y2="10" stroke="#fde047" stroke-width="1.8" stroke-linecap="round" />
+                        <circle cx="7" cy="0" r="2.2" fill="#fde047" />
+                    </g>` : `
+                    <circle cx="62" cy="13" r="5.5" fill="#fb923c" stroke="#c2410c" stroke-width="1" />
+                    <ellipse cx="64" cy="7.5" rx="3" ry="1.5" fill="#4ade80" transform="rotate(-20 64 7.5)" />`}
+                </svg>`
+            },
+            cat: {
+                emoji: "🐱",
+                heart: "💛",
+                messages: ["meow~", "purrr...", "pelan-pelan bacanya", "semoga selalu bahagia", "elus lagi boleh kok"],
+                birthdayReplies: ["meow HBD! 🐱", "kue-nya mana?", "purr buat Monnn~", "sehat selalu ya!", "nyampe 100 tahun!"],
+                svg: (happy = false, party = false) => `
+                <svg viewBox="0 0 80 64" class="w-16 h-14 overflow-visible">
+                    <path class="cat-tail" d="M18 46 Q4 40 8 24 Q10 18 16 22" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
+                    <ellipse cx="38" cy="44" rx="20" ry="13" fill="#fdba74" stroke="#d97706" stroke-width="1.5" />
+                    <path d="M28 33 L30 40 M35 32 L36 39 M42 33 L42 39" stroke="#ea580c" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+                    <rect x="26" y="51" width="6" height="8" rx="3" fill="#fed7aa" stroke="#d97706" stroke-width="1" />
+                    <rect x="44" y="51" width="6" height="8" rx="3" fill="#fed7aa" stroke="#d97706" stroke-width="1" />
+                    <circle cx="52" cy="30" r="14" fill="#fdba74" stroke="#d97706" stroke-width="1.5" />
+                    <path d="M41 22 L43 10 L51 18 Z" fill="#fdba74" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M44 19 L45 13 L49 18 Z" fill="#fbcfe8" />
+                    <path d="M54 18 L62 10 L64 22 Z" fill="#fdba74" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M56 18 L60 13 L61 19 Z" fill="#fbcfe8" />
+                    <path d="M49 19 L50 23 M52 18 L52 22 M55 19 L54 23" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+                    ${happy
+                        ? `<path d="M45 30 Q48 26 51 30" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" />
+                           <path d="M55 30 Q58 26 61 30" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" />`
+                        : `<circle cx="48" cy="29" r="2" fill="#334155" /><circle cx="58" cy="29" r="2" fill="#334155" />`
+                    }
+                    <ellipse cx="44" cy="33" rx="2.5" ry="1.4" fill="#fbcfe8" opacity="0.85" />
+                    <ellipse cx="62" cy="33" rx="2.5" ry="1.4" fill="#fbcfe8" opacity="0.85" />
+                    <path d="M52 32 L54 32 L53 34 Z" fill="#f472b6" />
+                    ${party ? `
+                    <g transform="translate(45, 1)">
+                        <polygon points="0,16 14,16 7,0" fill="#60a5fa" stroke="#1d4ed8" stroke-width="0.9" stroke-linejoin="round" />
+                        <line x1="2.5" y1="10" x2="11.5" y2="10" stroke="#fbcfe8" stroke-width="1.8" stroke-linecap="round" />
+                        <circle cx="7" cy="0" r="2.2" fill="#fde047" />
+                    </g>` : ''}
+                </svg>`
+            },
+            duck: {
+                emoji: "🐥",
+                heart: "✨",
+                messages: ["kwek~", "semangat ya!", "jangan lupa tersenyum", "aku ikut jalan terus", "telurku jangan jatuh ya~"],
+                birthdayReplies: ["kwek HBD! 🐥", "yey pesta!", "semoga bahagia!", "tiup lilinnya~", "kado penuh cinta!"],
+                svg: (happy = false, party = false) => `
+                <svg viewBox="0 0 80 64" class="w-16 h-14 overflow-visible">
+                    <ellipse cx="32" cy="57" rx="5" ry="2.5" fill="#f97316" />
+                    <ellipse cx="46" cy="57" rx="5" ry="2.5" fill="#f97316" />
+                    <ellipse cx="38" cy="43" rx="18" ry="14" fill="#fde047" stroke="#ca8a04" stroke-width="1.4" />
+                    <ellipse cx="33" cy="44" rx="8" ry="5" fill="#facc15" stroke="#ca8a04" stroke-width="1.2" transform="rotate(-12 33 44)" />
+                    <circle cx="49" cy="27" r="12" fill="#fde047" stroke="#ca8a04" stroke-width="1.4" />
+                    <ellipse cx="62" cy="28" rx="6" ry="3.5" fill="#fb923c" stroke="#c2410c" stroke-width="1.1" />
+                    ${happy
+                        ? `<path d="M49 26 Q52 22 55 26" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" />`
+                        : `<circle cx="52" cy="25" r="2" fill="#334155" />`
+                    }
+                    <ellipse cx="46" cy="29" rx="2.5" ry="1.4" fill="#fda4af" opacity="0.7" />
+                    ${party ? `
+                    <g transform="translate(42, 0) rotate(-10)">
+                        <polygon points="0,16 14,16 7,0" fill="#a78bfa" stroke="#6d28d9" stroke-width="0.9" stroke-linejoin="round" />
+                        <line x1="2.5" y1="10" x2="11.5" y2="10" stroke="#fde047" stroke-width="1.8" stroke-linecap="round" />
+                        <circle cx="7" cy="0" r="2.2" fill="#fbcfe8" />
+                    </g>` : `
+                    <g transform="translate(38, 8) rotate(-6)">
+                        <path d="M2 8 C0 4, 4 0, 9 1 C14 -1, 20 2, 19 7 C20 11, 15 13, 10 12 C5 14, 1 11, 2 8 Z"
+                              fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" />
+                        <ellipse cx="10.5" cy="6.8" rx="4.2" ry="3.4" fill="#facc15" stroke="#eab308" stroke-width="0.6" />
+                        <circle cx="9.2" cy="5.6" r="1" fill="#fef9c3" opacity="0.85" />
+                    </g>`}
+                </svg>`
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('cover-title').textContent = CONFIG.coverTitle;
+            document.getElementById('cover-subtitle').textContent = CONFIG.coverSubtitle;
+            document.getElementById('letter-date').textContent = CONFIG.dateLabel;
+            document.getElementById('letter-greeting').textContent = `Hai ${CONFIG.recipient},`;
+            document.getElementById('letter-p1').textContent = CONFIG.letterP1;
+            document.getElementById('letter-p2').textContent = CONFIG.letterP2;
+            document.getElementById('letter-p3').textContent = CONFIG.letterP3;
+            document.getElementById('letter-closing').textContent = CONFIG.letterClosing;
+            document.getElementById('letter-signature').innerHTML = `&mdash; ${CONFIG.sender}`;
+            document.getElementById('letter-question').textContent = CONFIG.letterQuestion;
+            document.getElementById('bubble-title').textContent = CONFIG.bubbleTitle;
+            document.getElementById('bubble-subtitle').textContent = CONFIG.bubbleSubtitle;
+            document.getElementById('closing-curtain-title').textContent = CONFIG.closingTitle;
+            document.getElementById('closing-curtain-message').textContent = CONFIG.closingMessage;
+            document.getElementById('closing-curtain-signature').innerHTML = `&mdash; ${CONFIG.sender}`;
+
+            document.getElementById('preview-capybara').innerHTML = PET_DATA.capybara.svg(false, false);
+            document.getElementById('preview-cat').innerHTML = PET_DATA.cat.svg(false, false);
+            document.getElementById('preview-duck').innerHTML = PET_DATA.duck.svg(false, false);
+
+            // Render ketiga hewan interaktif di area surat Alur 2
+            const letterPetIndex = { capybara: 0, cat: 0, duck: 0 };
+            function renderBirthdayLetterPets() {
+                ['capybara', 'cat', 'duck'].forEach(type => {
+                    const el = document.getElementById(`letter-pet-${type}`);
+                    if (el) el.innerHTML = PET_DATA[type].svg(false, true);
+                });
+            }
+            renderBirthdayLetterPets();
+
+            document.querySelectorAll('.letter-pet-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const type = btn.dataset.letterPet;
+                    const info = PET_DATA[type];
+                    if (!info) return;
+
+                    const artEl = document.getElementById(`letter-pet-${type}`);
+                    const bubbleEl = document.getElementById(`letter-bubble-${type}`);
+                    const heartsEl = btn.querySelector('.letter-pet-hearts');
+
+                    const replies = info.birthdayReplies;
+                    const msg = replies[letterPetIndex[type] % replies.length];
+                    letterPetIndex[type]++;
+
+                    if (bubbleEl) bubbleEl.textContent = msg;
+                    if (artEl) {
+                        artEl.innerHTML = info.svg(true, true);
+                        artEl.classList.remove('letter-pet-reacted');
+                        void artEl.offsetWidth;
+                        artEl.classList.add('letter-pet-reacted');
+                        clearTimeout(artEl._reactTimer);
+                        artEl._reactTimer = setTimeout(() => {
+                            artEl.classList.remove('letter-pet-reacted');
+                            artEl.innerHTML = info.svg(false, true);
+                        }, 900);
+                    }
+                    if (heartsEl) {
+                        const h = document.createElement('span');
+                        h.className = 'pet-heart text-sm';
+                        h.textContent = info.heart;
+                        heartsEl.appendChild(h);
+                        setTimeout(() => h.remove(), 1200);
+                    }
+                });
+            });
+
+            // Bintang & Bintang Jatuh
+            const skyContainer = document.getElementById('sky-container');
+            for (let i = 0; i < 65; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 2.5 + 1;
+                star.style.width = `${size}px`; star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`; star.style.top = `${Math.random() * 90}%`;
+                star.style.animationDuration = `${Math.random() * 3.5 + 2.2}s`;
+                star.style.animationDelay = `${Math.random() * 4}s`;
+                skyContainer.appendChild(star);
+            }
+            for (let i = 0; i < 5; i++) {
+                const meteor = document.createElement('div');
+                meteor.classList.add('shooting-star');
+                meteor.style.left = `${75 + Math.random() * 45}%`; meteor.style.top = `${Math.random() * 45}%`;
+                meteor.style.animationDuration = `${Math.random() * 2.5 + 3.2}s`;
+                meteor.style.animationDelay = `${i * 2.4 + Math.random() * 1.5}s`;
+                skyContainer.appendChild(meteor);
+            }
+
+            // Tirai & Musik (dengan dukungan lagu khusus ulang tahun & bagian 3, plus resume Seasons dari 0 saat keluar)
+            const curtainOverlay = document.getElementById('curtain-overlay');
+            const curtainLeft = document.getElementById('curtain-left');
+            const curtainRight = document.getElementById('curtain-right');
+            const curtainText = document.getElementById('curtain-text');
+            let isCurtainOpened = false;
+
+            const bgMusic = document.getElementById('bg-music');
+            const musicToggleBtn = document.getElementById('music-toggle-btn');
+            const musicIconOn = document.getElementById('music-icon-on');
+            const musicIconOff = document.getElementById('music-icon-off');
+            let activeTrackMode = 'main';
+            let savedMainTime = 0;
+            let musicSwitchToken = 0;
+            bgMusic.src = CONFIG.music.src;
+            bgMusic.volume = 0;
+            let isMusicPlaying = false, userMutedMusic = false, fadeInterval = null;
+
+            function getTrackConfig(mode) {
+                if (mode === 'birthday') {
+                    return { src: CONFIG.music.birthdaySrc, title: CONFIG.music.birthdayTitle || 'Birthday Song' };
+                }
+                if (mode === 'final') {
+                    return { src: CONFIG.music.finalSrc || CONFIG.music.src, title: CONFIG.music.finalTitle || 'Final Song' };
+                }
+                return { src: CONFIG.music.src, title: CONFIG.music.title || 'Wave to Earth - Seasons' };
+            }
+
+            function updateMusicUI() {
+                musicToggleBtn.title = getTrackConfig(activeTrackMode).title;
+                if (isMusicPlaying && !bgMusic.paused) {
+                    musicIconOn.classList.remove('hidden'); musicIconOff.classList.add('hidden');
+                } else {
+                    musicIconOn.classList.add('hidden'); musicIconOff.classList.remove('hidden');
+                }
+            }
+
+            function saveMainPlaybackTime() {
+                if (activeTrackMode === 'main' && !Number.isNaN(bgMusic.currentTime)) {
+                    savedMainTime = bgMusic.currentTime;
+                }
+            }
+
+            async function playMusicWithFadeIn(targetMode = activeTrackMode, startAt = null) {
+                if (userMutedMusic) return;
+                const token = ++musicSwitchToken;
+                if (fadeInterval) { clearInterval(fadeInterval); fadeInterval = null; }
+                const targetVolume = Math.min(Math.max(CONFIG.music.volume || 0.3, 0), 1);
+                const { src: desiredSrc } = getTrackConfig(targetMode);
+                const currentFile = decodeURIComponent(bgMusic.src.split('/').pop().split('?')[0]);
+                const needsSwitch = desiredSrc && currentFile !== desiredSrc;
+
+                try {
+                    if (needsSwitch && !bgMusic.paused) {
+                        await new Promise(resolve => {
+                            const outTimer = setInterval(() => {
+                                if (token !== musicSwitchToken) { clearInterval(outTimer); resolve(); return; }
+                                if (bgMusic.volume > 0.04) bgMusic.volume = Math.max(0, bgMusic.volume - 0.04);
+                                else { clearInterval(outTimer); resolve(); }
+                            }, 50);
+                        });
+                    }
+                    if (token !== musicSwitchToken) return;
+                    if (needsSwitch) {
+                        bgMusic.src = desiredSrc;
+                        bgMusic.load();
+                    }
+                    if (typeof startAt === 'number') {
+                        const applyTime = () => {
+                            if (token !== musicSwitchToken) return;
+                            try { bgMusic.currentTime = Math.max(0, startAt); } catch (e) {}
+                        };
+                        if (bgMusic.readyState >= 1) applyTime();
+                        else bgMusic.addEventListener('loadedmetadata', applyTime, { once: true });
+                    }
+                    if (bgMusic.paused || needsSwitch) {
+                        bgMusic.volume = 0;
+                        await bgMusic.play();
+                    }
+                    if (token !== musicSwitchToken) return;
+                    isMusicPlaying = true;
+                    updateMusicUI();
+                    const step = targetVolume / 18;
+                    fadeInterval = setInterval(() => {
+                        if (token !== musicSwitchToken) { clearInterval(fadeInterval); fadeInterval = null; return; }
+                        if (bgMusic.volume + step < targetVolume) bgMusic.volume = Math.min(bgMusic.volume + step, targetVolume);
+                        else { bgMusic.volume = targetVolume; clearInterval(fadeInterval); fadeInterval = null; }
+                    }, 75);
+                } catch (err) {
+                    isMusicPlaying = false;
+                    updateMusicUI();
+                }
+            }
+
+            function setMusicMode(mode) {
+                const prevMode = activeTrackMode;
+                if (prevMode === 'main' && mode !== 'main') {
+                    saveMainPlaybackTime();
+                }
+                activeTrackMode = mode;
+                updateMusicUI();
+                const { src: targetSrc } = getTrackConfig(mode);
+                const resumeTime = (mode === 'main' && prevMode !== 'main') ? savedMainTime : null;
+                if (!userMutedMusic && (isMusicPlaying || !bgMusic.paused)) {
+                    playMusicWithFadeIn(mode, resumeTime);
+                } else if (targetSrc) {
+                    const currentFile = decodeURIComponent(bgMusic.src.split('/').pop().split('?')[0]);
+                    if (currentFile !== targetSrc) {
+                        bgMusic.src = targetSrc;
+                        bgMusic.load();
+                    }
+                    if (typeof resumeTime === 'number') {
+                        const applyTime = () => {
+                            try { bgMusic.currentTime = Math.max(0, resumeTime); } catch (e) {}
+                        };
+                        if (bgMusic.readyState >= 1) applyTime();
+                        else bgMusic.addEventListener('loadedmetadata', applyTime, { once: true });
+                    }
+                }
+            }
+
+            bgMusic.addEventListener('timeupdate', saveMainPlaybackTime);
+
+            musicToggleBtn.addEventListener('click', async () => {
+                if (bgMusic.paused) {
+                    userMutedMusic = false;
+                    await playMusicWithFadeIn(activeTrackMode, activeTrackMode === 'main' ? savedMainTime : null);
+                } else {
+                    userMutedMusic = true;
+                    saveMainPlaybackTime();
+                    musicSwitchToken++;
+                    if (fadeInterval) { clearInterval(fadeInterval); fadeInterval = null; }
+                    bgMusic.pause();
+                    isMusicPlaying = false;
+                    updateMusicUI();
+                }
+            });
+
+            function openOpeningCurtain() {
+                if (isCurtainOpened) return;
+                isCurtainOpened = true;
+                curtainText.style.opacity = '0';
+                curtainLeft.classList.add('curtain-open-left');
+                curtainRight.classList.add('curtain-open-right');
+                if (!userMutedMusic && bgMusic.paused) playMusicWithFadeIn('main', savedMainTime);
+                setTimeout(() => curtainOverlay.classList.add('pointer-events-none', 'hidden'), 1250);
+            }
+            function resetOpeningCurtain() {
+                isCurtainOpened = false;
+                curtainOverlay.classList.remove('pointer-events-none', 'hidden');
+                void curtainOverlay.offsetWidth;
+                curtainLeft.classList.remove('curtain-open-left');
+                curtainRight.classList.remove('curtain-open-right');
+                curtainText.style.opacity = '1';
+            }
+            curtainOverlay.addEventListener('click', openOpeningCurtain);
+
+            // Global Pet Logic
+            const globalPetLayer = document.getElementById('global-pet-layer');
+            const petWalker = document.getElementById('pet-walker');
+            const petFlipper = document.getElementById('pet-flipper');
+            const petSvgContainer = document.getElementById('pet-svg-container');
+            const petBubble = document.getElementById('pet-bubble');
+            const petHearts = document.getElementById('pet-hearts');
+            const changePetBtn = document.getElementById('change-pet-btn');
+            const changePetEmoji = document.getElementById('change-pet-emoji');
+
+            let selectedPet = null;
+            let petRaf = null, petX = 0, petY = 0, petDir = -1, petState = 'walk', petStateTime = 0, petLastTs = 0, hopCooldown = 7;
+
+            function setPet(type) {
+                selectedPet = type;
+                const info = PET_DATA[type];
+                petSvgContainer.innerHTML = info.svg(false, false);
+                changePetEmoji.textContent = info.emoji;
+                changePetBtn.classList.remove('hidden');
+                startGlobalPet();
+            }
+
+            function startGlobalPet() {
+                if (!selectedPet) return;
+                stopGlobalPet(false);
+                globalPetLayer.classList.remove('hidden');
+                const maxX = Math.max(globalPetLayer.clientWidth - 88, 60);
+                petX = maxX * 0.7; petY = 0; petDir = -1; petState = 'walk'; petStateTime = 0; hopCooldown = 6.5;
+                petLastTs = performance.now();
+                petWalker.classList.add('pet-walking');
+
+                function tick(ts) {
+                    const dt = Math.min((ts - petLastTs) / 1000, 0.1);
+                    petLastTs = ts;
+                    const limitX = Math.max(globalPetLayer.clientWidth - 88, 60);
+
+                    if (petState === 'walk') {
+                        petStateTime += dt;
+                        hopCooldown -= dt;
+                        petX += petDir * 52 * dt;
+                        if (petX <= 8) { petX = 8; petDir = 1; }
+                        if (petX >= limitX) { petX = limitX; petDir = -1; }
+                        if (hopCooldown <= 0) {
+                            petState = 'hop_in'; petStateTime = 0;
+                            petWalker.classList.remove('pet-walking');
+                            petY = -68;
+                            petBubble.textContent = "ngintip bentar dong~";
+                            petBubble.classList.remove('hidden');
+                        } else if (petStateTime >= 3.5) {
+                            petState = 'rest'; petStateTime = 0; petWalker.classList.remove('pet-walking');
+                        }
+                    } else if (petState === 'rest') {
+                        petStateTime += dt;
+                        if (petStateTime >= 2.5) { petState = 'walk'; petStateTime = 0; petWalker.classList.add('pet-walking'); }
+                    } else if (petState === 'hop_in') {
+                        petStateTime += dt;
+                        if (petStateTime >= 2.2) {
+                            petState = 'walk'; petStateTime = 0;
+                            hopCooldown = 9 + Math.random() * 4;
+                            petY = 0;
+                            petBubble.classList.add('hidden');
+                            petWalker.classList.add('pet-walking');
+                        }
+                    } else if (petState === 'pet') {
+                        petStateTime += dt;
+                        if (petStateTime >= 2.4) {
+                            petState = 'walk'; petStateTime = 0;
+                            petWalker.classList.remove('pet-happy');
+                            petWalker.classList.add('pet-walking');
+                            petSvgContainer.innerHTML = PET_DATA[selectedPet].svg(false, false);
+                            petBubble.classList.add('hidden');
+                        }
+                    }
+                    petWalker.style.transform = `translate3d(${petX}px, ${petY}px, 0px)`;
+                    petFlipper.style.transform = petDir === 1 ? 'scaleX(1)' : 'scaleX(-1)';
+                    petRaf = requestAnimationFrame(tick);
+                }
+                petRaf = requestAnimationFrame(tick);
+            }
+
+            function stopGlobalPet(hideLayer = true) {
+                if (petRaf) cancelAnimationFrame(petRaf);
+                petRaf = null;
+                petY = 0;
+                if (hideLayer) globalPetLayer.classList.add('hidden');
+            }
+
+            petWalker.addEventListener('click', () => {
+                if (!selectedPet) return;
+                const info = PET_DATA[selectedPet];
+                petState = 'pet'; petStateTime = 0; petY = 0;
+                petWalker.classList.remove('pet-walking');
+                petWalker.classList.add('pet-happy');
+                petSvgContainer.innerHTML = info.svg(true, false);
+                petBubble.textContent = info.messages[Math.floor(Math.random() * info.messages.length)];
+                petBubble.classList.remove('hidden');
+                const heart = document.createElement('span');
+                heart.className = 'pet-heart text-base';
+                heart.textContent = info.heart;
+                petHearts.appendChild(heart);
+                setTimeout(() => heart.remove(), 1200);
+            });
+
+            // Navigasi
+            const petSelectSection = document.getElementById('pet-select-section');
+            const coverSection = document.getElementById('cover-section');
+            const letterSection = document.getElementById('letter-section');
+            const hubSection = document.getElementById('hub-section');
+            const detailSection = document.getElementById('detail-section');
+            const bubbleSection = document.getElementById('bubble-section');
+            let currentSection = petSelectSection;
+
+            function switchSection(toEl) {
+                if (currentSection === toEl) return;
+                const fromEl = currentSection;
+                if (fromEl === detailSection && toEl !== detailSection) {
+                    stopDetailEffects();
+                    setMusicMode('main');
+                    if (selectedPet) startGlobalPet();
+                }
+                currentSection = toEl;
+                fromEl.classList.remove('visible-state');
+                fromEl.classList.add('hidden-state');
+                setTimeout(() => {
+                    fromEl.classList.add('hidden');
+                    toEl.classList.remove('hidden');
+                    void toEl.offsetWidth;
+                    toEl.classList.remove('hidden-state');
+                    toEl.classList.add('visible-state');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 420);
+            }
+
+            document.querySelectorAll('.pet-choice-card').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setPet(btn.dataset.pet);
+                    switchSection(coverSection);
+                });
+            });
+
+            changePetBtn.addEventListener('click', () => {
+                switchSection(petSelectSection);
+            });
+
+            // Tirai Penutup
+            const closingOverlay = document.getElementById('closing-curtain-overlay');
+            const closingLeft = document.getElementById('closing-curtain-left');
+            const closingRight = document.getElementById('closing-curtain-right');
+            const closingContent = document.getElementById('closing-curtain-content');
+
+            function showClosingCurtain() {
+                stopDetailEffects();
+                setMusicMode('main');
+                stopGlobalPet(true);
+                changePetBtn.classList.add('hidden');
+                closingOverlay.classList.remove('hidden');
+                closingOverlay.setAttribute('aria-hidden', 'false');
+                closingOverlay.classList.add('flex');
+                void closingOverlay.offsetWidth;
+                closingLeft.classList.remove('curtain-open-left');
+                closingRight.classList.remove('curtain-open-right');
+                setTimeout(() => {
+                    closingContent.classList.remove('opacity-0', 'pointer-events-none');
+                    closingContent.classList.add('opacity-100', 'pointer-events-auto');
+                }, 900);
+            }
+
+            document.getElementById('closing-restart-btn').addEventListener('click', () => {
+                stopDetailEffects();
+                setMusicMode('main');
+                stopGlobalPet(true);
+                selectedPet = null;
+                changePetBtn.classList.add('hidden');
+                readPaths.clear(); updateReadUI(); buildBubbleGrid();
+                [coverSection, letterSection, hubSection, detailSection, bubbleSection].forEach(sec => {
+                    sec.classList.remove('visible-state'); sec.classList.add('hidden-state', 'hidden');
+                });
+                petSelectSection.classList.remove('hidden', 'hidden-state');
+                petSelectSection.classList.add('visible-state');
+                currentSection = petSelectSection;
+                window.scrollTo({ top: 0, behavior: 'auto' });
+                resetOpeningCurtain();
+                closingContent.classList.remove('opacity-100', 'pointer-events-auto');
+                closingContent.classList.add('opacity-0', 'pointer-events-none');
+                closingLeft.classList.add('curtain-open-left');
+                closingRight.classList.add('curtain-open-right');
+                setTimeout(() => {
+                    closingOverlay.classList.add('hidden'); closingOverlay.classList.remove('flex');
+                    closingOverlay.setAttribute('aria-hidden', 'true');
+                }, 1250);
+            });
+
+            document.getElementById('cover-accept-btn').addEventListener('click', () => switchSection(letterSection));
+            document.getElementById('cover-decline-btn').addEventListener('click', showClosingCurtain);
+            document.getElementById('back-to-cover-btn').addEventListener('click', () => switchSection(coverSection));
+            document.getElementById('stop-here-btn').addEventListener('click', showClosingCurtain);
+            document.getElementById('continue-to-hub-btn').addEventListener('click', () => switchSection(hubSection));
+            document.getElementById('hub-to-letter-btn').addEventListener('click', () => switchSection(letterSection));
+            document.getElementById('back-to-hub-btn').addEventListener('click', () => switchSection(hubSection));
+            document.getElementById('to-bubble-btn').addEventListener('click', () => switchSection(bubbleSection));
+            document.getElementById('detail-to-bubble-btn').addEventListener('click', () => switchSection(bubbleSection));
+            document.getElementById('bubble-back-btn').addEventListener('click', () => switchSection(hubSection));
+            document.getElementById('bubble-finish-btn').addEventListener('click', showClosingCurtain);
+
+            // Efek 3 Alur
+            const detailCard = document.getElementById('detail-card');
+            const reasonFogHint = document.getElementById('reason-fog-hint');
+            const birthdayGrandDecor = document.getElementById('birthday-grand-decor');
+            const birthdayCakeHint = document.getElementById('birthday-cake-hint');
+            const birthdayLetterPets = document.getElementById('birthday-letter-pets');
+            const birthdayChickLayer = document.getElementById('birthday-chick-layer');
+            const finalGardenLayer = document.getElementById('final-garden-layer');
+            const butterflyLayer = document.getElementById('butterfly-layer');
+            const fullscreenBalloonLayer = document.getElementById('fullscreen-balloon-layer');
+
+            // Alur 1: Kabut Progresif
+            let activeFogHandler = null;
+            function setupFogParagraphs(bodyText) {
+                const elDetailBody = document.getElementById('detail-body');
+                elDetailBody.innerHTML = '';
+                elDetailBody.classList.remove('whitespace-pre-line');
+                const paragraphs = bodyText.split(/\n\s*\n/).filter(p => p.trim());
+                const nodes = paragraphs.map((txt, idx) => {
+                    const p = document.createElement('p');
+                    p.textContent = txt.trim();
+                    p.className = 'fog-paragraph';
+                    if (idx === 0) { p.dataset.cleared = 'true'; p.style.filter = 'blur(0px)'; p.style.opacity = '1'; }
+                    else { p.dataset.cleared = 'false'; p.style.filter = 'blur(7px)'; p.style.opacity = '0.28'; }
+                    p.addEventListener('click', () => { p.dataset.cleared = 'true'; p.style.filter = 'blur(0px)'; p.style.opacity = '1'; });
+                    elDetailBody.appendChild(p);
+                    return p;
+                });
+                const updateFog = () => {
+                    const vh = window.innerHeight || 700, triggerY = vh * 0.72;
+                    nodes.forEach((p, idx) => {
+                        if (idx === 0 || p.dataset.cleared === 'true') return;
+                        const rect = p.getBoundingClientRect();
+                        if (rect.top <= triggerY) { p.dataset.cleared = 'true'; p.style.filter = 'blur(0px)'; p.style.opacity = '1'; }
+                        else {
+                            const progress = Math.max(0, Math.min(1, (vh * 1.05 - rect.top) / (vh * 0.38)));
+                            p.style.filter = `blur(${((1 - progress) * 7).toFixed(2)}px)`;
+                            p.style.opacity = (0.28 + progress * 0.72).toFixed(2);
+                        }
+                    });
+                };
+                activeFogHandler = updateFog;
+                window.addEventListener('scroll', updateFog, { passive: true });
+                setTimeout(updateFog, 480);
+            }
+
+            // Alur 2: Kue Kuning
+            const cakeOverlay = document.getElementById('birthday-cake-overlay');
+            const cakeBtn = document.getElementById('birthday-cake-btn');
+            const cakeHint = document.getElementById('cake-hint');
+            const cakeSmoke = document.getElementById('cake-smoke');
+            const cakeGlow = document.getElementById('cake-glow');
+            const cakeEffectsLayer = document.getElementById('cake-effects-layer');
+            let cakeBlown = false, cakeHideTimer = null;
+
+            function openBirthdayCake() {
+                cakeBlown = false;
+                if (cakeHideTimer) clearTimeout(cakeHideTimer);
+                cakeEffectsLayer.innerHTML = ''; fullscreenBalloonLayer.innerHTML = '';
+                cakeSmoke.classList.add('hidden');
+                cakeGlow.style.transform = 'scale(1)'; cakeGlow.style.background = 'rgba(253,230,138,0.22)';
+                cakeHint.textContent = 'Ketuk kuenya untuk meniup lilin ✨';
+                ['flame-1', 'flame-2', 'flame-3'].forEach(id => document.getElementById(id).classList.remove('out'));
+                cakeOverlay.classList.remove('hidden'); cakeOverlay.classList.add('flex');
+                cakeOverlay.style.opacity = '0'; void cakeOverlay.offsetWidth; cakeOverlay.style.opacity = '1';
+            }
+
+            function blowCakeCandles() {
+                if (cakeBlown) return;
+                cakeBlown = true;
+                ['flame-1', 'flame-2', 'flame-3'].forEach(id => document.getElementById(id).classList.add('out'));
+                cakeSmoke.classList.remove('hidden');
+                cakeGlow.style.transform = 'scale(1.65)'; cakeGlow.style.background = 'rgba(254,240,138,0.55)';
+                cakeHint.textContent = 'Make a wish, Monnn🦋 💛';
+
+                const colors = ['#fde68a', '#bae6fd', '#fbcfe8', '#bbf7d0', '#ddd6fe', '#fed7aa'];
+                for (let i = 0; i < 40; i++) {
+                    const c = document.createElement('div'); c.className = 'confetti-piece';
+                    c.style.left = `${40 + Math.random() * 20}%`; c.style.top = `${35 + Math.random() * 15}%`;
+                    c.style.background = colors[i % colors.length];
+                    const angle = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 160;
+                    c.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                    c.style.setProperty('--ty', `${Math.sin(angle) * dist - 40}px`);
+                    c.style.setProperty('--rot', `${(Math.random() - 0.5) * 720}deg`);
+                    cakeEffectsLayer.appendChild(c);
+                }
+                const balloonColors = ['#fde047', '#93c5fd', '#f9a8d4', '#c4b5fd', '#fef08a', '#a7f3d0'];
+                for (let i = 0; i < 8; i++) {
+                    const b = document.createElement('div'); b.className = 'party-balloon';
+                    b.style.left = `${6 + i * 12}%`;
+                    b.style.setProperty('--sway', `${(i % 2 === 0 ? 1 : -1) * (18 + Math.random() * 22)}px`);
+                    b.style.animationDelay = `${i * 0.12}s`;
+                    b.innerHTML = `<svg viewBox="0 0 36 60" class="w-10 h-16 drop-shadow-md">
+                        <ellipse cx="18" cy="18" rx="14" ry="17" fill="${balloonColors[i % balloonColors.length]}" opacity="0.92"/>
+                        <path d="M18 35 Q12 45 20 58" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.3"/>
+                    </svg>`;
+                    fullscreenBalloonLayer.appendChild(b);
+                }
+                cakeHideTimer = setTimeout(() => {
+                    cakeOverlay.style.opacity = '0';
+                    setTimeout(() => {
+                        cakeOverlay.classList.add('hidden'); cakeOverlay.classList.remove('flex');
+                        fullscreenBalloonLayer.innerHTML = '';
+                    }, 700);
+                }, 2600);
+            }
+            cakeBtn.addEventListener('click', blowCakeCandles);
+            document.getElementById('replay-cake-btn').addEventListener('click', openBirthdayCake);
+
+            // Alur 2 Tambahan: Anak Ayam Interaktif
+            let chickRaf = null, chickTimers = [], chickScrollHandler = null, chickScrollResumeTimer = null;
+            function startBirthdayChicks() {
+                stopBirthdayChicks();
+                birthdayChickLayer.classList.remove('hidden');
+                birthdayChickLayer.innerHTML = '';
+
+                const chickLines = ["ciap!", "selamat ya!", "aduh jatuh~", "jalan pelan~", "ciap ciap!", "hehe~"];
+                const restLines = ["ssst, baca dulu~", "nemenin diam...", "zZz~", "aku tunggu di sini"];
+                const chickSvg = `
+                    <svg viewBox="0 0 44 42" class="w-9 h-9 drop-shadow-sm">
+                        <line x1="17" y1="33" x2="15" y2="39" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="27" y1="33" x2="29" y2="39" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="22" cy="22" r="13" fill="#fef08a" stroke="#eab308" stroke-width="1.3"/>
+                        <path d="M18 10 Q22 4 26 10" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round"/>
+                        <ellipse cx="14" cy="24" rx="4.5" ry="3" fill="#fde047" stroke="#eab308" stroke-width="0.9" transform="rotate(-15 14 24)"/>
+                        <circle cx="26" cy="19" r="1.8" fill="#1e293b"/>
+                        <polygon points="33,20 40,22 33,24" fill="#fb923c"/>
+                        <ellipse cx="23" cy="23" rx="2" ry="1.2" fill="#fda4af" opacity="0.75"/>
+                    </svg>`;
+
+                const chick = document.createElement('button');
+                chick.type = 'button';
+                chick.className = 'absolute pointer-events-auto cursor-pointer select-none focus:outline-none chick-hopping';
+                chick.style.left = '0px';
+                chick.style.top = '0px';
+                chick.innerHTML = `
+                    <span id="chick-bubble" class="hidden absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full bg-slate-900/90 text-white text-[10px] shadow">ciap!</span>
+                    <div id="chick-flip" style="transition: transform 0.2s ease;">
+                        <div class="chick-svg-wrap">${chickSvg}</div>
+                    </div>`;
+                birthdayChickLayer.appendChild(chick);
+
+                const bubble = chick.querySelector('#chick-bubble');
+                const flip = chick.querySelector('#chick-flip');
+
+                let progress = 0.08;
+                let state = 'walk';
+                let stateTimer = 0;
+                let walkBudget = 2.6;
+                let restDuration = 4.5;
+                let lastTs = performance.now();
+
+                function say(text, duration = 1400) {
+                    bubble.textContent = text;
+                    bubble.classList.remove('hidden');
+                    chickTimers.push(setTimeout(() => bubble.classList.add('hidden'), duration));
+                }
+
+                function enterRest(customLine = null) {
+                    state = 'rest';
+                    stateTimer = 0;
+                    restDuration = 3.8 + Math.random() * 2.6;
+                    chick.classList.remove('chick-hopping', 'chick-tumbled');
+                    chick.classList.add('chick-resting');
+                    const msg = customLine || restLines[Math.floor(Math.random() * restLines.length)];
+                    say(msg, 1800);
+                }
+
+                function triggerTumble() {
+                    if (state === 'tumble') return;
+                    state = 'tumble';
+                    stateTimer = 0;
+                    chick.classList.remove('chick-hopping', 'chick-resting');
+                    chick.classList.add('chick-tumbled');
+                    say("aduh jatuh~", 1300);
+                }
+
+                chickScrollHandler = () => {
+                    if (state === 'tumble') return;
+                    if (state !== 'rest') enterRest("ssst, lagi di-scroll~");
+                    restDuration = Math.max(restDuration, stateTimer + 3.0);
+                    if (chickScrollResumeTimer) clearTimeout(chickScrollResumeTimer);
+                    chickScrollResumeTimer = setTimeout(() => {
+                        if (state === 'rest') restDuration = Math.min(restDuration, stateTimer + 1.8);
+                    }, 900);
+                };
+                window.addEventListener('scroll', chickScrollHandler, { passive: true });
+
+                chick.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (state === 'rest') {
+                        chick.classList.remove('chick-resting');
+                        chick.classList.add('chick-hopping');
+                        say("eh, lanjut baca ya~", 1200);
+                        chickTimers.push(setTimeout(() => {
+                            if (state === 'rest') {
+                                chick.classList.remove('chick-hopping');
+                                chick.classList.add('chick-resting');
+                            }
+                        }, 900));
+                        return;
+                    }
+                    if (Math.random() < 0.4) triggerTumble();
+                    else {
+                        say(chickLines[Math.floor(Math.random() * chickLines.length)], 1200);
+                        chick.classList.add('chick-hopping');
+                    }
+                });
+
+                function tick(ts) {
+                    const dt = Math.min((ts - lastTs) / 1000, 0.1);
+                    lastTs = ts;
+                    const pad = 10;
+                    const w = Math.max(birthdayChickLayer.clientWidth - 48, 120);
+                    const h = Math.max(birthdayChickLayer.clientHeight - 48, 180);
+
+                    if (state === 'walk') {
+                        stateTimer += dt;
+                        progress = (progress + dt * 0.14) % 4;
+                        if (Math.random() < dt * 0.08) triggerTumble();
+                        else if (stateTimer >= walkBudget) enterRest();
+                    } else if (state === 'rest') {
+                        stateTimer += dt;
+                        if (stateTimer >= restDuration) {
+                            state = 'walk'; stateTimer = 0;
+                            walkBudget = 2.2 + Math.random() * 1.8;
+                            chick.classList.remove('chick-resting');
+                            chick.classList.add('chick-hopping');
+                        }
+                    } else if (state === 'tumble') {
+                        stateTimer += dt;
+                        if (stateTimer >= 1.35) {
+                            enterRest();
+                            say("bangun, lanjut baca~", 1200);
+                        }
+                    }
+
+                    let x = pad, y = pad, dir = 1;
+                    if (progress < 1) { x = pad + (w - pad) * progress; y = pad; dir = 1; }
+                    else if (progress < 2) { x = w - 2; y = pad + (h - pad) * (progress - 1); dir = -1; }
+                    else if (progress < 3) { x = (w - 2) - (w - pad) * (progress - 2); y = h - 2; dir = -1; }
+                    else { x = pad; y = (h - 2) - (h - pad) * (progress - 3); dir = 1; }
+
+                    chick.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+                    flip.style.transform = dir === 1 ? 'scaleX(1)' : 'scaleX(-1)';
+                    chickRaf = requestAnimationFrame(tick);
+                }
+                chickRaf = requestAnimationFrame(tick);
+            }
+
+            function stopBirthdayChicks() {
+                if (chickScrollHandler) { window.removeEventListener('scroll', chickScrollHandler); chickScrollHandler = null; }
+                if (chickScrollResumeTimer) { clearTimeout(chickScrollResumeTimer); chickScrollResumeTimer = null; }
+                if (chickRaf) cancelAnimationFrame(chickRaf);
+                chickRaf = null;
+                chickTimers.forEach(t => clearTimeout(t));
+                chickTimers = [];
+                birthdayChickLayer.innerHTML = '';
+                birthdayChickLayer.classList.add('hidden');
+            }
+
+            // Alur 3: Kupu-kupu Hinggap di Bunga
+            let butterflyTimers = [];
+            function getFlowerPerchPoints() {
+                const layerRect = butterflyLayer.getBoundingClientRect();
+                const heads = Array.from(document.querySelectorAll('#garden-svg .flower-head'));
+                if (!heads.length || layerRect.width === 0) return [];
+                return heads.map(el => {
+                    const r = el.getBoundingClientRect();
+                    return { x: (r.left - layerRect.left) + r.width / 2 - 16, y: (r.top - layerRect.top) - 8 };
+                });
+            }
+            function startButterflies() {
+                stopButterflies();
+                butterflyLayer.innerHTML = '';
+                const colors = ['#93c5fd', '#bae6fd', '#fde68a', '#bfdbfe', '#ddd6fe'];
+                const msgs = ['semoga selalu bahagia', 'tenang ya di sana', 'terima kasih banyak', 'semoga harimu ringan', 'kamu berharga'];
+                for (let i = 0; i < 5; i++) {
+                    const bf = document.createElement('button'); bf.type = 'button';
+                    bf.className = 'absolute pointer-events-auto cursor-pointer select-none ease-in-out';
+                    bf.style.left = '0px'; bf.style.top = '0px'; bf.style.transitionProperty = 'transform';
+                    const scale = 0.72 + (i % 3) * 0.14;
+                    bf.innerHTML = `<svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-sm" style="transform: scale(${scale});">
+                        <g class="butterfly-wings">
+                            <ellipse cx="10" cy="12" rx="7" ry="9" fill="${colors[i]}" opacity="0.92" transform="rotate(-20 10 12)" />
+                            <ellipse cx="22" cy="12" rx="7" ry="9" fill="${colors[i]}" opacity="0.92" transform="rotate(20 22 12)" />
+                            <ellipse cx="11" cy="21" rx="5" ry="6" fill="${colors[i]}" opacity="0.82" transform="rotate(-15 11 21)" />
+                            <ellipse cx="21" cy="21" rx="5" ry="6" fill="${colors[i]}" opacity="0.82" transform="rotate(15 21 21)" />
+                        </g>
+                        <rect x="15" y="10" width="2" height="14" rx="1" fill="#475569" />
+                    </svg>`;
+                    bf.addEventListener('click', (e) => {
+                        e.stopPropagation(); bf.classList.add('butterfly-excited');
+                        const sp = document.createElement('div');
+                        sp.className = 'butterfly-sparkle px-2 py-0.5 rounded-full bg-slate-900/85 text-white text-[10px] whitespace-nowrap';
+                        sp.style.setProperty('--sx', '0px'); sp.style.setProperty('--sy', '-26px');
+                        sp.textContent = msgs[i % msgs.length];
+                        bf.appendChild(sp);
+                        setTimeout(() => { sp.remove(); bf.classList.remove('butterfly-excited'); }, 900);
+                    });
+                    butterflyLayer.appendChild(bf);
+                    let stepIdx = 0;
+                    const flyLoop = () => {
+                        const w = Math.max(butterflyLayer.clientWidth - 40, 200);
+                        const h = Math.max(butterflyLayer.clientHeight - 140, 220);
+                        const perches = getFlowerPerchPoints();
+                        const targetFlower = perches.length ? perches[(i * 2 + stepIdx) % perches.length] : { x: w * 0.5, y: h };
+                        const waypoints = [
+                            { x: w * (0.12 + Math.random() * 0.25), y: 50 + Math.random() * (h * 0.35), rest: false },
+                            { x: w * (0.55 + Math.random() * 0.30), y: 60 + Math.random() * (h * 0.35), rest: false },
+                            { x: w * (0.25 + Math.random() * 0.45), y: h * 0.45 + Math.random() * (h * 0.3), rest: false },
+                            { x: targetFlower.x, y: targetFlower.y, rest: true }
+                        ];
+                        const pt = waypoints[stepIdx % waypoints.length];
+                        bf.classList.toggle('butterfly-resting', pt.rest);
+                        bf.style.transitionDuration = pt.rest ? '2800ms' : '3200ms';
+                        bf.style.transform = `translate3d(${pt.x}px, ${pt.y}px, 0)`;
+                        stepIdx++;
+                        butterflyTimers.push(setTimeout(flyLoop, pt.rest ? 3800 + Math.random() * 1400 : 3000 + Math.random() * 500));
+                    };
+                    butterflyTimers.push(setTimeout(flyLoop, i * 450 + 200));
+                }
+            }
+            function stopButterflies() { butterflyTimers.forEach(t => clearTimeout(t)); butterflyTimers = []; butterflyLayer.innerHTML = ''; }
+
+            function stopDetailEffects() {
+                if (activeFogHandler) { window.removeEventListener('scroll', activeFogHandler); activeFogHandler = null; }
+                stopButterflies(); stopBirthdayChicks(); fullscreenBalloonLayer.innerHTML = '';
+                if (cakeHideTimer) clearTimeout(cakeHideTimer);
+                cakeOverlay.classList.add('hidden'); cakeOverlay.classList.remove('flex');
+                detailCard.classList.remove('birthday-grand');
+                birthdayGrandDecor.classList.add('hidden');
+                reasonFogHint.classList.add('hidden'); birthdayCakeHint.classList.add('hidden');
+                birthdayLetterPets.classList.add('hidden');
+                finalGardenLayer.classList.add('hidden'); butterflyLayer.classList.add('hidden');
+            }
+
+            // Menu 3 Alur
+            const readPaths = new Set();
+            const elReadProgress = document.getElementById('read-progress');
+            const allReadContainer = document.getElementById('all-read-container');
+            const detailToBubbleBtn = document.getElementById('detail-to-bubble-btn');
+            const elDetailLabel = document.getElementById('detail-label');
+            const elDetailTitle = document.getElementById('detail-title');
+            const elDetailBody = document.getElementById('detail-body');
+
+            function updateReadUI() {
+                const count = readPaths.size;
+                elReadProgress.textContent = `${count} dari 3 dibaca`;
+                ['reason', 'birthday', 'final'].forEach(key => {
+                    const badge = document.getElementById(`badge-${key}`);
+                    if (badge) badge.classList.toggle('hidden', !readPaths.has(key));
+                });
+                allReadContainer.classList.toggle('hidden', count !== 3);
+                detailToBubbleBtn.classList.toggle('hidden', count !== 3);
+            }
+
+            document.querySelectorAll('.path-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const key = card.dataset.path;
+                    readPaths.add(key); updateReadUI(); stopDetailEffects();
+                    if (key === 'reason') {
+                        setMusicMode('main');
+                        if (selectedPet) startGlobalPet();
+                        elDetailLabel.innerHTML = '01 &mdash; Jujur soal sikapku';
+                        elDetailTitle.textContent = CONFIG.reasonTitle;
+                        reasonFogHint.classList.remove('hidden');
+                        setupFogParagraphs(CONFIG.reasonBody);
+                    } else if (key === 'birthday') {
+                        stopGlobalPet(true);
+                        setMusicMode('birthday');
+                        renderBirthdayLetterPets();
+                        detailCard.classList.add('birthday-grand');
+                        birthdayGrandDecor.classList.remove('hidden');
+                        elDetailLabel.innerHTML = '02 &mdash; Tentang Ulang Tahunmu';
+                        elDetailTitle.textContent = CONFIG.birthdayTitle;
+                        elDetailBody.textContent = CONFIG.birthdayBody;
+                        elDetailBody.classList.add('whitespace-pre-line');
+                        birthdayCakeHint.classList.remove('hidden');
+                        birthdayLetterPets.classList.remove('hidden');
+                        setTimeout(openBirthdayCake, 460);
+                        setTimeout(startBirthdayChicks, 550);
+                    } else if (key === 'final') {
+                        setMusicMode('final');
+                        if (selectedPet) startGlobalPet();
+                        elDetailLabel.innerHTML = '03 &mdash; Ungkapan Terakhir Dariku';
+                        elDetailTitle.textContent = CONFIG.finalTitle;
+                        elDetailBody.textContent = CONFIG.finalBody;
+                        elDetailBody.classList.add('whitespace-pre-line');
+                        finalGardenLayer.classList.remove('hidden');
+                        butterflyLayer.classList.remove('hidden');
+                        setTimeout(startButterflies, 520);
+                    }
+                    switchSection(detailSection);
+                });
+            });
+
+            // Bubble Wrap
+            const bubbleGrid = document.getElementById('bubble-grid');
+            const bubbleCounter = document.getElementById('bubble-counter');
+            let audioCtx = null, poppedCount = 0;
+
+            function playPopSound() {
+                try {
+                    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520 + Math.random() * 140, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.075);
+                    gain.gain.setValueAtTime(0.28, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(now); osc.stop(now + 0.085);
+                } catch (e) {}
+            }
+
+            function buildBubbleGrid() {
+                bubbleGrid.innerHTML = ''; poppedCount = 0; bubbleCounter.textContent = '0 / 20';
+                for (let i = 0; i < 20; i++) {
+                    const wrapper = document.createElement('div'); wrapper.className = 'relative flex items-center justify-center';
+                    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'bubble-cell w-full';
+                    btn.addEventListener('click', () => {
+                        if (btn.classList.contains('popped')) return;
+                        btn.classList.add('popped'); playPopSound(); poppedCount++;
+                        bubbleCounter.textContent = `${poppedCount} / 20`;
+                        const toast = document.createElement('div');
+                        toast.className = 'bubble-toast px-3 py-1 rounded-full bg-slate-900/90 text-white text-[11px] sm:text-xs shadow-lg';
+                        toast.textContent = CONFIG.bubbleMessages[i] || "Terima kasih sudah membaca";
+                        wrapper.appendChild(toast);
+                        setTimeout(() => toast.remove(), 1600);
+                    });
+                    wrapper.appendChild(btn); bubbleGrid.appendChild(wrapper);
+                }
+            }
+            buildBubbleGrid();
+        });
+    </script>
+</body>
+</html> 
